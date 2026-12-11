@@ -1,1139 +1,1384 @@
 <!DOCTYPE html>
 <html lang="ar">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>BASHIR STORE - متجر بشير</title>
-<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-<style>
-  * {
-    box-sizing: border-box;
-    -webkit-user-select: none;
-    user-select: none;
-    font-family: Tahoma, Arial, sans-serif;
-  }
-  body {
-    margin: 0;
-    padding: 0;
-    background: linear-gradient(160deg, #e2e8f0 0%, #f8fafc 45%, #cbd5e1 100%);
-    background-attachment: fixed;
-    color: #1e293b;
-    text-align: right;
-    padding-bottom: 85px;
-  }
-  .bx {
-    vertical-align: middle;
-  }
-  .mobile-wrapper {
-    max-width: 420px;
-    margin: 0 auto;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(241, 245, 249, 0.58) 100%);
-    min-height: 100vh;
-    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.12);
-    border-left: 1px solid rgba(255, 255, 255, 0.95);
-    border-right: 1px solid rgba(255, 255, 255, 0.95);
-    position: relative;
-  }
-  .glass-box {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(241, 245, 249, 0.72));
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.98);
-    border-radius: 6px;
-    padding: 8px;
-    margin: 6px;
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), inset 0 2px 2px rgba(255, 255, 255, 1), inset 0 -2px 4px rgba(148, 163, 184, 0.2);
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>واتساب صدفة حلوة</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #dce8e4 0%, #e9f2ef 100%);
+      color: #111b21;
+    }
 
-  /* الهيدر العلوي */
-  .top-header {
-    display: table;
-    width: calc(100% - 12px);
-    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(241,245,249,0.8));
-    border: 1px solid #ffffff;
-    border-radius: 6px;
-    padding: 8px;
-    margin: 6px;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-  }
-  .header-cell {
-    display: table-cell;
-    vertical-align: middle;
-  }
-  .header-left { width: 22%; text-align: left; }
-  .header-center { width: 56%; text-align: center; cursor: pointer; }
-  .header-right { width: 22%; text-align: right; }
+    .clearfix::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
 
-  .square-icon-btn {
-    display: inline-block;
-    width: 38px;
-    height: 38px;
-    line-height: 36px;
-    text-align: center;
-    border-radius: 6px;
-    background: linear-gradient(145deg, #ffffff, #e2e8f0);
-    border: 1px solid #ffffff;
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08), inset 0 1px 2px #ffffff;
-    color: #0f172a;
-    font-size: 20px;
-    cursor: pointer;
-    position: relative;
-  }
-  .square-icon-btn:active { box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.2); }
+    .wa-hidden {
+      display: none !important;
+    }
 
-  .dark-badge {
-    position: absolute;
-    top: -4px;
-    right: -4px;
-    background: #0f172a;
-    color: #ffffff;
-    font-size: 10px;
-    font-weight: bold;
-    border-radius: 50%;
-    width: 17px;
-    height: 17px;
-    line-height: 17px;
-    text-align: center;
-    border: 1px solid #ffffff;
-    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.35);
-  }
-  .crown-top svg {
-    width: 40px;
-    height: 24px;
-    display: block;
-    margin: 0 auto 2px auto;
-    filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.25));
-  }
-  .brand-title {
-    font-size: 17px;
-    font-weight: bold;
-    color: #0f172a;
-    letter-spacing: 0.5px;
-    line-height: 1.2;
-  }
-  .brand-sub {
-    font-size: 11px;
-    color: #475569;
-    font-weight: bold;
-  }
+    .wa-app-container {
+      max-width: 520px;
+      margin: 6px auto;
+      padding: 8px;
+    }
 
-  /* شريط البحث */
-  .search-bar-wrap {
-    background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(241,245,249,0.88));
-    border: 1px solid #ffffff;
-    border-radius: 6px;
-    padding: 8px;
-    margin: 6px;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05), inset 0 2px 4px rgba(148, 163, 184, 0.12);
-    display: table;
-    width: calc(100% - 12px);
-  }
-  .search-input-cell { display: table-cell; vertical-align: middle; width: 88%; }
-  .search-icon-cell { display: table-cell; vertical-align: middle; width: 12%; text-align: left; color: #334155; font-size: 18px; cursor: pointer; }
-  .search-input, .modal-input {
-    width: 100%;
-    border: none;
-    background: transparent;
-    font-size: 13px;
-    color: #1e293b;
-    text-align: right;
-    outline: none;
-    -webkit-user-select: text;
-    user-select: text;
-  }
-  .modal-input {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 8px;
-    margin: 6px 0;
-  }
+    .wa-glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.93), rgba(236, 245, 242, 0.89));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: 6px 6px 14px rgba(7, 94, 84, 0.14), -5px -5px 12px rgba(255, 255, 255, 0.9);
+      text-align: right;
+    }
 
-  /* البانر الرئيسي للمنتج المميز */
-  .hero-banner-card {
-    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
-    border: 1px solid #ffffff;
-    border-radius: 6px;
-    padding: 8px;
-    margin: 6px;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1), inset 0 2px 2px #ffffff;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-table { display: table; width: 100%; padding: 4px 0; }
-  .hero-img-side { display: table-cell; width: 45%; vertical-align: middle; text-align: center; }
-  .hero-img-frame {
-    background: linear-gradient(145deg, #ffffff, #f1f5f9);
-    border: 1px solid #ffffff;
-    border-radius: 6px;
-    padding: 8px;
-    margin: 6px;
-    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14), inset 0 1px 1px #ffffff;
-    height: 118px;
-    text-align: center;
-  }
-  .hero-img-frame img {
-    width: 96px;
-    height: 98px;
-    object-fit: contain;
-    mix-blend-mode: multiply;
-  }
-  .hero-text-side { display: table-cell; width: 55%; vertical-align: middle; text-align: right; padding: 4px 6px; }
-  .hero-red-pill {
-    display: inline-block;
-    background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
-    color: #ffffff;
-    font-size: 10px;
-    font-weight: bold;
-    border-radius: 6px;
-    padding: 3px 10px;
-    margin-bottom: 6px;
-    box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
-  }
-  .hero-prod-name {
-    font-size: 16px;
-    font-weight: bold;
-    color: #0f172a;
-    margin: 0 0 4px 0;
-    line-height: 1.3;
-  }
-  .hero-prod-price {
-    font-size: 12px;
-    font-weight: bold;
-    color: #334155;
-    margin: 0 0 10px 0;
-    line-height: 1.4;
-  }
-  .btn-shop-now {
-    display: inline-block;
-    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-    color: #ffffff;
-    border: 1px solid #334155;
-    border-radius: 6px;
-    padding: 8px 18px;
-    font-size: 12px;
-    font-weight: bold;
-    text-decoration: none;
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
-    cursor: pointer;
-  }
+    /* ===== شاشة الدخول ===== */
+    .wa-auth-header {
+      background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 14px 8px;
+      margin: 6px;
+      text-align: center;
+      box-shadow: 0 5px 14px rgba(7, 94, 84, 0.3);
+    }
 
-  /* نقاط السلايدر */
-  .slider-dots { text-align: center; margin: 6px 0; }
-  .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; margin: 0 3px; cursor: pointer; }
-  .dot.active { width: 20px; border-radius: 4px; background: #0f172a; }
+    .wa-auth-title {
+      font-size: 18px;
+      font-weight: 900;
+      margin-top: 6px;
+    }
 
-  /* شريط التصنيفات */
-  .cats {
-    text-align: right;
-    white-space: nowrap;
-    overflow-x: auto;
-    padding: 2px 4px;
-    -webkit-overflow-scrolling: touch;
-  }
-  .cats::-webkit-scrollbar { display: none; }
-  .cat-item {
-    display: inline-block;
-    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-    color: #1e293b;
-    border: 1px solid #ffffff;
-    border-bottom: 2px solid #94a3b8;
-    border-radius: 6px;
-    padding: 8px 16px;
-    margin: 6px 3px;
-    font-size: 12px;
-    font-weight: bold;
-    box-shadow: 0 4px 8px rgba(100, 116, 139, 0.14);
-    cursor: pointer;
-  }
-  .cat-item.active {
-    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-    color: #ffffff;
-    border: 1px solid #334155;
-    border-bottom: 2px solid #020617;
-  }
+    .wa-status-msg {
+      background: rgba(18, 140, 126, 0.12);
+      color: #075e54;
+      border: 1px solid rgba(18, 140, 126, 0.25);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px 0;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
 
-  /* رأس قسم الأكثر مبيعاً */
-  .section-header-row {
-    display: table;
-    width: calc(100% - 12px);
-    padding: 8px 6px 2px 6px;
-    margin: 6px 6px 0 6px;
-  }
-  .sec-left-link { display: table-cell; text-align: left; font-size: 12px; font-weight: bold; color: #334155; text-decoration: underline; cursor: pointer; }
-  .sec-right-title { display: table-cell; text-align: right; font-size: 15px; font-weight: bold; color: #0f172a; }
+    /* ===== الهيدر العلوي ===== */
+    .wa-top-header {
+      background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 5px 14px rgba(7, 94, 84, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
 
-  /* شبكة المنتجات الثنائية (بطاقتين بالصف نفس الصورة) */
-  .products-grid { text-align: center; padding: 0 2px; font-size: 0; }
-  .product-card, .fav-product-card {
-    display: inline-block;
-    width: 46.8%;
-    vertical-align: top;
-    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-    border: 1px solid #ffffff;
-    border-radius: 6px;
-    padding: 8px;
-    margin: 6px 1.2%;
-    box-shadow: 0 6px 15px rgba(15, 23, 42, 0.08), inset 0 1px 1px #ffffff;
-    position: relative;
-    text-align: center;
-    font-size: 13px;
-  }
-  .prod-top-bar { display: table; width: 100%; margin-bottom: 6px; }
-  .prod-badge-cell { display: table-cell; text-align: left; vertical-align: middle; }
-  .prod-fav-cell { display: table-cell; text-align: right; vertical-align: middle; }
-  .fav-btn {
-    display: inline-block;
-    width: 28px;
-    height: 28px;
-    line-height: 26px;
-    text-align: center;
-    font-size: 15px;
-    color: #475569;
-    cursor: pointer;
-    background: linear-gradient(145deg, #ffffff, #e2e8f0);
-    border: 1px solid #ffffff;
-    border-radius: 6px;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-    padding: 0;
-  }
-  .fav-btn.liked { color: #ef4444; }
-  .ribbon {
-    display: inline-block;
-    background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
-    color: #ffffff;
-    font-size: 10px;
-    font-weight: bold;
-    border-radius: 6px;
-    padding: 3px 8px;
-    box-shadow: 0 2px 5px rgba(220, 38, 38, 0.3);
-  }
-  .product-img-box {
-    width: 100%;
-    height: 112px;
-    background: linear-gradient(145deg, #ffffff, #f8fafc);
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    margin-bottom: 6px;
-    text-align: center;
-    cursor: pointer;
-    overflow: hidden;
-    box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.05);
-  }
-  .product-img { width: 92px; height: 96px; margin-top: 8px; object-fit: contain; mix-blend-mode: multiply; }
-  .product-title {
-    font-weight: bold;
-    color: #0f172a;
-    font-size: 13px;
-    margin: 4px 0;
-    height: 34px;
-    line-height: 1.3;
-    overflow: hidden;
-    cursor: pointer;
-  }
-  .price-box { margin: 4px 0 8px 0; }
-  .product-price { color: #0f172a; font-weight: bold; font-size: 12.5px; }
-  .old-price { font-size: 10px; color: #94a3b8; text-decoration: line-through; margin-right: 4px; }
-  .add-btn {
-    display: block;
-    width: 100%;
-    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-    color: #ffffff;
-    border: none;
-    border-radius: 6px;
-    padding: 8px 4px;
-    font-size: 11px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 3px 6px rgba(15, 23, 42, 0.2);
-  }
-  .add-btn:active { background: #020617; }
-  .clear { clear: both; }
+    .wa-brand-title {
+      float: right;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 4px 6px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
 
-  /* الشريط السفلي */
-  .bottom-tab-bar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    max-width: 420px;
-    margin: 0 auto;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border-top: 1px solid #e2e8f0;
-    box-shadow: 0 -5px 20px rgba(15, 23, 42, 0.08);
-    text-align: center;
-    padding: 6px 0;
-    z-index: 99;
-  }
-  .tab-item {
-    display: inline-block;
-    width: 18.8%;
-    vertical-align: middle;
-    text-align: center;
-    color: #475569;
-    font-size: 10px;
-    font-weight: bold;
-    cursor: pointer;
-    position: relative;
-  }
-  .tab-item.active-tab {
-    background: linear-gradient(180deg, #ffffff, #f1f5f9);
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
-    padding: 6px 0;
-    margin-top: -10px;
-    color: #0f172a;
-    box-shadow: 0 -3px 10px rgba(15, 23, 42, 0.08);
-  }
-  .tab-icon { display: block; font-size: 19px; margin-bottom: 2px; }
-  .tab-badge {
-    position: absolute;
-    top: -3px;
-    right: 14px;
-    background: #0f172a;
-    color: #ffffff;
-    font-size: 9px;
-    font-weight: bold;
-    border-radius: 50%;
-    width: 16px;
-    height: 16px;
-    line-height: 16px;
-    text-align: center;
-  }
+    .wa-top-actions {
+      float: left;
+    }
 
-  /* القائمة الجانبية (الصفحة اليمنى + سهم صغير قبل الكتابة) */
-  .side-menu-overlay {
-    display: none;
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(15, 23, 42, 0.55);
-    backdrop-filter: blur(4px);
-    z-index: 1050;
-    text-align: right;
-  }
-  .side-menu-panel {
-    display: inline-block;
-    width: 265px;
-    height: 100%;
-    background: linear-gradient(165deg, #ffffff 0%, #e2e8f0 100%);
-    border-left: 1px solid #ffffff;
-    box-shadow: -8px 0 25px rgba(15, 23, 42, 0.25);
-    padding: 8px;
-    text-align: right;
-    overflow-y: auto;
-  }
-  .side-menu-head {
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid #ffffff;
-    border-radius: 6px;
-    padding: 8px;
-    margin: 6px;
-  }
-  .side-link {
-    display: block;
-    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    border: 1px solid #cbd5e1;
-    border-bottom: 2px solid #94a3b8;
-    border-radius: 6px;
-    padding: 8px;
-    margin: 6px;
-    font-size: 13px;
-    font-weight: bold;
-    color: #0f172a;
-    text-align: right;
-    text-decoration: none;
-    cursor: pointer;
-    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.05);
-  }
-  .side-link:active {
-    background: #e2e8f0;
-  }
-  .side-arrow-icon {
-    font-size: 16px;
-    color: #0f172a;
-    margin-left: 4px;
-  }
+    .wa-icon-btn {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 6px 9px;
+      margin: 2px;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
 
-  /* النوافذ المنبثقة */
-  .modal-bg {
-    display: none;
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(15, 23, 42, 0.65);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    z-index: 999;
-    overflow-y: auto;
-    padding-top: 14px;
-    padding-bottom: 30px;
-  }
-  .cart-item-row {
-    background: rgba(255, 255, 255, 0.94);
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 8px;
-    margin: 6px 0;
-    font-size: 13px;
-    color: #1e293b;
-  }
-  .qty-btn {
-    background: #e2e8f0;
-    color: #0f172a;
-    border: 1px solid #94a3b8;
-    border-radius: 6px;
-    padding: 2px 8px;
-    font-weight: bold;
-    margin: 0 4px;
-    cursor: pointer;
-  }
-  .del-btn { float: left; background: #dc2626; color: #fff; border: none; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: bold; cursor: pointer; }
-  .close-btn { float: left; background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 10px; font-weight: bold; cursor: pointer; }
-  .order-btn {
-    background: linear-gradient(180deg, #25d366 0%, #128c7e 100%);
-    color: #ffffff;
-    font-weight: bold;
-    font-size: 14px;
-    border: none;
-    border-radius: 6px;
-    padding: 10px;
-    cursor: pointer;
-  }
-  #toast-msg {
-    display: none;
-    position: fixed;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(15, 23, 42, 0.95);
-    color: #ffffff;
-    border-radius: 6px;
-    padding: 8px 16px;
-    margin: 6px;
-    font-size: 12px;
-    font-weight: bold;
-    z-index: 1200;
-    white-space: nowrap;
-  }
-</style>
+    /* ===== شريط التبويبات ===== */
+    .wa-tabs-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      margin-top: 8px;
+      background: rgba(0, 0, 0, 0.16);
+      border-radius: 6px;
+      padding: 3px;
+    }
+
+    .wa-tab-cell {
+      display: table-cell;
+      padding: 2px;
+      text-align: center;
+    }
+
+    .wa-tab-btn {
+      display: block;
+      width: 100%;
+      padding: 8px 4px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #d9f3ee;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wa-tab-btn.active {
+      background: linear-gradient(135deg, #25d366 0%, #1da851 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    /* ===== قائمة المحادثات ===== */
+    .wa-chat-row {
+      background: linear-gradient(145deg, #ffffff, #f1f7f5);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-right: 4px solid #128c7e;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: 4px 4px 10px rgba(7, 94, 84, 0.1), -4px -4px 10px #ffffff;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .wa-avatar-wrap {
+      position: relative;
+      float: right;
+      width: 48px;
+      height: 48px;
+      padding: 2px;
+      margin-left: 10px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #d1e7e2;
+      box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .wa-avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .wa-online-dot {
+      position: absolute;
+      bottom: -2px;
+      left: -2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #25d366;
+      border: 2px solid #ffffff;
+    }
+
+    .wa-chat-meta-left {
+      float: left;
+      text-align: left;
+    }
+
+    .wa-chat-time {
+      font-size: 10px;
+      color: #667781;
+      font-weight: 700;
+      display: block;
+    }
+
+    .wa-chat-info {
+      overflow: hidden;
+      padding-top: 2px;
+    }
+
+    .wa-chat-name {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #075e54;
+    }
+
+    .wa-chat-preview {
+      font-size: 11.5px;
+      color: #54656f;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ===== غرفة الدردشة ===== */
+    .wa-room-header {
+      background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: 0 4px 10px rgba(7, 94, 84, 0.25);
+    }
+
+    .wa-messages-stage {
+      height: 300px;
+      overflow-y: auto;
+      background-color: #efeae2;
+      background-image: radial-gradient(rgba(7, 94, 84, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.12), inset -3px -3px 8px rgba(255, 255, 255, 0.7);
+    }
+
+    .wa-msg-row {
+      margin: 6px 0;
+    }
+
+    .wa-msg-out {
+      display: inline-block;
+      float: right;
+      max-width: 82%;
+      background: linear-gradient(145deg, #dcf8c6 0%, #c8f3b0 100%);
+      color: #111b21;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      word-break: break-word;
+      box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .wa-msg-in {
+      display: inline-block;
+      float: left;
+      max-width: 82%;
+      background: linear-gradient(145deg, #ffffff 0%, #f5f7f8 100%);
+      color: #111b21;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      word-break: break-word;
+      box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.09), inset 0 1px 0 #ffffff;
+    }
+
+    .wa-msg-img {
+      display: block;
+      max-width: 210px;
+      max-height: 210px;
+      border-radius: 6px;
+      border: 2px solid #ffffff;
+      margin: 4px 0;
+      cursor: pointer;
+    }
+
+    .wa-msg-meta {
+      font-size: 10px;
+      color: #667781;
+      text-align: left;
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .wa-ticks-read {
+      color: #0284c7;
+      font-weight: 900;
+    }
+
+    /* ===== شريط الإدخال ===== */
+    .wa-compose-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    .wa-compose-input-cell {
+      display: table-cell;
+      vertical-align: middle;
+      padding: 2px;
+    }
+
+    .wa-compose-btn-cell {
+      display: table-cell;
+      width: 50px;
+      vertical-align: middle;
+      padding: 2px;
+      text-align: center;
+    }
+
+    .wa-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px;
+      margin: 6px 0;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: #ffffff;
+      color: #111b21;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 12.5px;
+      text-align: right;
+      box-shadow: inset 2px 2px 5px rgba(7, 94, 84, 0.12), inset -2px -2px 5px #ffffff;
+    }
+
+    .wa-btn-3d {
+      display: inline-block;
+      padding: 8px 12px;
+      margin: 6px 2px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(18, 140, 126, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .wa-btn-dark {
+      background: linear-gradient(135deg, #075e54 0%, #054c44 100%);
+    }
+
+    .wa-btn-danger {
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    }
+
+    .wa-btn-google {
+      background: linear-gradient(135deg, #ffffff 0%, #eef2f7 100%);
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ===== الحالات ===== */
+    .wa-status-card {
+      background: linear-gradient(145deg, #ffffff, #eef6f3);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-right: 4px solid #25d366;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: 4px 4px 10px rgba(7, 94, 84, 0.1), -4px -4px 10px #ffffff;
+      text-align: right;
+    }
+
+    .wa-status-ring {
+      border: 2px solid #25d366;
+    }
+
+    .wa-status-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #111b21;
+      margin-top: 6px;
+      line-height: 1.55;
+      background: #f5f9f8;
+      border-radius: 6px;
+      padding: 8px;
+    }
+
+    .wa-status-img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid #ffffff;
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* ===== المكالمات ===== */
+    .wa-call-banner {
+      background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .wa-video-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    .wa-video-cell {
+      display: table-cell;
+      padding: 4px;
+    }
+
+    .wa-video-frame {
+      width: 100%;
+      height: 160px;
+      background: #0b141a;
+      border-radius: 6px;
+      border: 2px solid #ffffff;
+      object-fit: cover;
+      display: block;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ===== نافذة المكالمة الواردة ===== */
+    .wa-incoming-modal {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+      z-index: 9999;
+      background: linear-gradient(135deg, #075e54 0%, #0b3d37 100%);
+      color: #ffffff;
+      border: 2px solid #25d366;
+      border-radius: 6px;
+      padding: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    /* ===== البروفايل ===== */
+    .wa-profile-cover {
+      width: 100%;
+      height: 135px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+      border: 2px solid #ffffff;
+      background: linear-gradient(135deg, #075e54, #25d366);
+    }
+
+    .wa-profile-avatar-box {
+      float: right;
+      width: 78px;
+      height: 78px;
+      padding: 3px;
+      margin: -34px 8px 6px 10px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #d1e7e2;
+      box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .wa-profile-badge {
+      display: inline-block;
+      background: rgba(37, 211, 102, 0.16);
+      color: #075e54;
+      border: 1px solid rgba(18, 140, 126, 0.3);
+      border-radius: 6px;
+      padding: 3px 8px;
+      margin: 4px 2px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+  </style>
 </head>
 <body>
 
-<div id="toast-msg">تم التحديث</div>
-
-<!-- القائمة الجانبية (تأخذ الصفحة اليمنى وقبل الكتابة أيقونة سهم صغير) -->
-<div class="side-menu-overlay" id="side-menu" onclick="if(event.target===this) toggleSideMenu()">
-  <div class="side-menu-panel">
-    <div class="side-menu-head">
-      <button class="close-btn" onclick="toggleSideMenu()"><i class='bx bx-x'></i></button>
-      <div style="font-size:15px; font-weight:bold; color:#0f172a; padding-top:2px;"><i class='bx bxs-crown' style="color:#d4af37;"></i> BASHIR STORE</div>
-      <div class="clear"></div>
+  <!-- نافذة مكالمة واردة -->
+  <div id="waIncomingCallBox" class="wa-incoming-modal wa-hidden">
+    <div style="font-size:14px; font-weight:900; margin-bottom:6px;">
+      <i class="fa-solid fa-phone-volume"></i> مكالمة واردة من: <span id="waIncomingCallerName">مشترك</span>
     </div>
-    <hr style="border:0; border-top:1px solid #cbd5e1; margin:8px 6px;">
-    <div class="side-link" onclick="resetAllFilters(); toggleSideMenu();">
-      الرئيسية (عرض الكل) <i class='bx bx-chevron-left side-arrow-icon'></i>
-    </div>
-    <div class="side-link" onclick="filterBadgeOnly(); toggleSideMenu();">
-      العروض الخاصة <i class='bx bx-chevron-left side-arrow-icon'></i>
-    </div>
-    <div class="side-link" onclick="toggleSideMenu(); openFavModal();">
-      المفضلة <i class='bx bx-chevron-left side-arrow-icon'></i>
-    </div>
-    <div class="side-link" onclick="toggleSideMenu(); openCart();">
-      سلة التسوق <i class='bx bx-chevron-left side-arrow-icon'></i>
-    </div>
-    <div class="side-link" onclick="toggleSideMenu(); openProfileModal();">
-      حسابي وعنوان التوصيل <i class='bx bx-chevron-left side-arrow-icon'></i>
-    </div>
-    <a href="https://wa.me/9647708000240" target="_blank" class="side-link" style="background:linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%); color:#065f46; border-color:#6ee7b7;">
-      الدعم الفني (واتساب) <i class='bx bx-chevron-left side-arrow-icon' style="color:#065f46;"></i>
-    </a>
+    <div id="waIncomingCallType" style="font-size:11.5px; color:#dcf8c6; margin-bottom:8px;">مكالمة صوتية</div>
+    <button type="button" class="wa-btn-3d" onclick="acceptIncomingCall()">
+      <i class="fa-solid fa-phone"></i> رد
+    </button>
+    <button type="button" class="wa-btn-3d wa-btn-danger" onclick="rejectIncomingCall()">
+      <i class="fa-solid fa-phone-slash"></i> رفض
+    </button>
   </div>
-</div>
 
-<div class="mobile-wrapper">
+  <div class="wa-app-container">
 
-  <!-- الهيدر العلوي مطابق للصورة -->
-  <div class="top-header">
-    <div class="header-cell header-left">
-      <span class="square-icon-btn" onclick="openCart()">
-        <i class='bx bx-cart'></i>
-        <span class="dark-badge" id="topCartCount">0</span>
-      </span>
-    </div>
-    <div class="header-cell header-center" onclick="resetAllFilters()">
-      <div class="crown-top">
-        <svg viewBox="0 0 64 40" fill="none">
-          <defs>
-            <linearGradient id="silverCrown" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="50%" stop-color="#94a3b8"/>
-              <stop offset="100%" stop-color="#334155"/>
-            </linearGradient>
-          </defs>
-          <path d="M6 34L2 12L18 22L32 6L46 22L62 12L58 34H6Z" fill="url(#silverCrown)" stroke="#1e293b" stroke-width="2"/>
-          <circle cx="32" cy="4" r="3" fill="#ffffff" stroke="#334155"/>
-          <circle cx="2" cy="10" r="2.5" fill="#ffffff" stroke="#334155"/>
-          <circle cx="62" cy="10" r="2.5" fill="#ffffff" stroke="#334155"/>
-        </svg>
+    <!-- ===== شاشة تسجيل الدخول / إنشاء حساب ===== -->
+    <div id="waAuthView" class="wa-glass-card">
+      <div class="wa-auth-header">
+        <i class="fa-brands fa-whatsapp" style="font-size: 36px;"></i>
+        <div class="wa-auth-title">واتساب صدفة حلوة</div>
+        <div style="font-size:11.5px; color:#dcf8c6; margin-top:4px;">دردشة مباشرة • مكالمات • حالات • بروفايل</div>
       </div>
-      <div class="brand-title">BASHIR STORE</div>
-      <div class="brand-sub">متجر بشير</div>
-    </div>
-    <div class="header-cell header-right">
-      <span class="square-icon-btn" onclick="toggleSideMenu()"><i class='bx bx-menu'></i></span>
-    </div>
-  </div>
 
-  <!-- شريط البحث -->
-  <div class="search-bar-wrap">
-    <div class="search-icon-cell" onclick="filterProducts()"><i class='bx bx-search'></i></div>
-    <div class="search-input-cell">
-      <input type="text" class="search-input" id="searchBox" placeholder="...ابحث عن منتج" onkeyup="filterProducts()">
-    </div>
-  </div>
+      <div style="padding: 6px;">
+        <input type="text" id="authNameInput" class="wa-input" placeholder="الاسم المستعار (عند إنشاء حساب جديد)">
+        <input type="email" id="authEmailInput" class="wa-input" placeholder="البريد الإلكتروني">
+        <input type="password" id="authPassInput" class="wa-input" placeholder="كلمة المرور (6 أحرف فأكثر)">
 
-  <!-- البانر الرئيسي المتحرك (يعرض منتجات الجدول) -->
-  <div class="hero-banner-card" id="heroBannerBox">
-    <div class="hero-table">
-      <div class="hero-img-side">
-        <div class="hero-img-frame">
-          <img id="heroImg" src="" alt="">
+        <div id="authStatusMsg" class="wa-status-msg wa-hidden"></div>
+
+        <div style="text-align: center; margin-top: 6px;">
+          <button type="button" class="wa-btn-3d" style="width: 46%;" onclick="handleEmailLogin()">
+            <i class="fa-solid fa-right-to-bracket"></i> دخول
+          </button>
+          <button type="button" class="wa-btn-3d wa-btn-dark" style="width: 46%;" onclick="handleEmailRegister()">
+            <i class="fa-solid fa-user-plus"></i> حساب جديد
+          </button>
+        </div>
+
+        <div style="text-align: center; margin-top: 4px;">
+          <button type="button" class="wa-btn-3d wa-btn-google" style="width: 94%;" onclick="handleGoogleLogin()">
+            <i class="fa-brands fa-google" style="color:#ea4335;"></i> المتابعة بحساب Google
+          </button>
         </div>
       </div>
-      <div class="hero-text-side">
-        <div class="hero-red-pill" id="heroBadge">جديد</div>
-        <div class="hero-prod-name" id="heroTitle">جاري التحميل...</div>
-        <div class="hero-prod-price" id="heroPrice"></div>
-        <button class="btn-shop-now" id="heroBtn">تسوق الآن</button>
+    </div>
+
+    <!-- ===== واجهة التطبيق الرئيسية ===== -->
+    <div id="waMainApp" class="wa-hidden">
+      <div class="wa-top-header">
+        <div class="clearfix">
+          <div class="wa-brand-title">
+            <i class="fa-brands fa-whatsapp"></i> واتساب صدفة حلوة
+          </div>
+          <div class="wa-top-actions">
+            <button type="button" class="wa-icon-btn" onclick="switchWaTab('profile')" title="البروفايل">
+              <i class="fa-solid fa-user"></i>
+            </button>
+            <button type="button" class="wa-icon-btn" onclick="handleLogout()" title="تسجيل خروج">
+              <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="wa-tabs-table">
+          <div class="wa-tab-cell">
+            <button type="button" id="waTabProfile" class="wa-tab-btn" onclick="switchWaTab('profile')">البروفايل</button>
+          </div>
+          <div class="wa-tab-cell">
+            <button type="button" id="waTabCalls" class="wa-tab-btn" onclick="switchWaTab('calls')">المكالمات</button>
+          </div>
+          <div class="wa-tab-cell">
+            <button type="button" id="waTabStatus" class="wa-tab-btn" onclick="switchWaTab('status')">الحالة</button>
+          </div>
+          <div class="wa-tab-cell">
+            <button type="button" id="waTabChats" class="wa-tab-btn active" onclick="switchWaTab('chats')">الدردشات</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. قسم الدردشات -->
+      <div id="waSecChats">
+        <div id="waChatsListView" class="wa-glass-card">
+          <div style="font-size:13px; font-weight:900; color:#075e54; margin:6px;">
+            <i class="fa-solid fa-comments"></i> المشتركون والمحادثات
+          </div>
+          <div id="waUsersListContainer">
+            <div class="wa-status-msg">جاري تحميل قائمة المشتركين...</div>
+          </div>
+        </div>
+
+        <div id="waChatRoomView" class="wa-glass-card wa-hidden">
+          <div class="wa-room-header clearfix">
+            <div class="wa-top-actions">
+              <button type="button" class="wa-icon-btn" onclick="startCallWithActivePeer(false)" title="اتصال صوتي">
+                <i class="fa-solid fa-phone"></i>
+              </button>
+              <button type="button" class="wa-icon-btn" onclick="startCallWithActivePeer(true)" title="اتصال فيديو">
+                <i class="fa-solid fa-video"></i>
+              </button>
+              <button type="button" class="wa-icon-btn" onclick="backToChatsList()" title="رجوع">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+            </div>
+            <div class="wa-avatar-wrap" style="width:40px; height:40px;">
+              <img id="waActivePeerAvatar" src="" alt="صورة" class="wa-avatar-img">
+              <span id="waActivePeerDot" class="wa-online-dot wa-hidden"></span>
+            </div>
+            <div class="wa-chat-info">
+              <div id="waActivePeerName" style="font-size:14px; font-weight:900; color:#ffffff;">المشترك</div>
+              <div id="waActivePeerStatus" style="font-size:11px; color:#dcf8c6; font-weight:700;">غير متصل</div>
+            </div>
+          </div>
+
+          <div id="waMessagesStage" class="wa-messages-stage"></div>
+
+          <div class="wa-compose-table">
+            <div class="wa-compose-btn-cell">
+              <button type="button" class="wa-btn-3d" style="width:100%; margin:0; padding:8px 0;" onclick="sendWaMessage()">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+            <div class="wa-compose-btn-cell">
+              <input type="file" id="waChatImageInput" accept="image/*" class="wa-hidden" onchange="sendWaChatImage()">
+              <button type="button" class="wa-btn-3d wa-btn-dark" style="width:100%; margin:0; padding:8px 0;" onclick="document.getElementById('waChatImageInput').click()" title="إرسال صورة">
+                <i class="fa-solid fa-image"></i>
+              </button>
+            </div>
+            <div class="wa-compose-input-cell">
+              <input type="text" id="waMsgInput" class="wa-input" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter') sendWaMessage()">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. قسم الحالة -->
+      <div id="waSecStatus" class="wa-glass-card wa-hidden">
+        <div style="font-size:14px; font-weight:900; color:#075e54; margin:6px;">
+          <i class="fa-solid fa-circle-notch"></i> نشر حالة جديدة
+        </div>
+        <input type="text" id="waStatusInput" class="wa-input" placeholder="اكتب حالتك اليوم..." onkeydown="if(event.key==='Enter') postWaStatus()">
+        <input type="file" id="waStatusImageInput" accept="image/*" class="wa-hidden" onchange="onStatusImagePicked()">
+        <div class="clearfix">
+          <button type="button" class="wa-btn-3d wa-btn-dark" style="float:right;" onclick="document.getElementById('waStatusImageInput').click()">
+            <i class="fa-solid fa-camera"></i> إرفاق صورة
+          </button>
+          <button type="button" id="waPostStatusBtn" class="wa-btn-3d" style="float:left;" onclick="postWaStatus()">
+            <i class="fa-solid fa-plus"></i> نشر الحالة
+          </button>
+        </div>
+        <div id="waStatusPickedLabel" class="wa-status-msg wa-hidden"></div>
+        <div id="waStatusesList"></div>
+      </div>
+
+      <!-- 3. قسم المكالمات المباشرة -->
+      <div id="waSecCalls" class="wa-glass-card wa-hidden">
+        <div id="waCallStatus" class="wa-call-banner">
+          <i class="fa-solid fa-phone-volume"></i> اختر مشتركاً من الدردشات واضغط أيقونة الاتصال
+        </div>
+        <div class="wa-video-table">
+          <div class="wa-video-cell">
+            <video id="waRemoteVideo" class="wa-video-frame" autoplay playsinline></video>
+          </div>
+          <div class="wa-video-cell">
+            <video id="waLocalVideo" class="wa-video-frame" autoplay playsinline muted></video>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 6px;">
+          <button type="button" class="wa-btn-3d wa-btn-danger" onclick="endWaCall()">
+            <i class="fa-solid fa-phone-slash"></i> إنهاء المكالمة
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. قسم البروفايل -->
+      <div id="waSecProfile" class="wa-glass-card wa-hidden">
+        <img id="waProfCoverImg" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&auto=format&fit=crop&q=60" alt="غلاف" class="wa-profile-cover">
+        <div class="clearfix">
+          <div class="wa-profile-avatar-box">
+            <img id="waProfAvatarImg" src="https://ui-avatars.com/api/?name=User&background=128c7e&color=fff" alt="صورة" class="wa-avatar-img">
+          </div>
+          <div class="wa-chat-info" style="padding-top: 8px;">
+            <div id="waProfNameDisplay" style="font-size:16px; font-weight:900; color:#075e54;">المشترك</div>
+            <div>
+              <span id="waProfCountryBadge" class="wa-profile-badge">العراق 🇮🇶</span>
+              <span class="wa-profile-badge"><i class="fa-solid fa-circle" style="color:#25d366; font-size:8px;"></i> متصل الآن</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="waProfBioDisplay" class="wa-status-text" style="margin: 8px 6px;">
+          أهلاً بكم في واتساب صدفة حلوة
+        </div>
+
+        <div style="text-align: center; margin: 6px 0;">
+          <input type="file" id="waProfAvatarFile" accept="image/*" class="wa-hidden" onchange="uploadProfilePhoto('avatar')">
+          <input type="file" id="waProfCoverFile" accept="image/*" class="wa-hidden" onchange="uploadProfilePhoto('cover')">
+          <button type="button" class="wa-btn-3d wa-btn-dark" onclick="document.getElementById('waProfAvatarFile').click()">
+            <i class="fa-solid fa-user-pen"></i> تغيير الصورة
+          </button>
+          <button type="button" class="wa-btn-3d wa-btn-dark" onclick="document.getElementById('waProfCoverFile').click()">
+            <i class="fa-solid fa-image"></i> تغيير الغلاف
+          </button>
+        </div>
+
+        <input type="text" id="waProfNameInput" class="wa-input" placeholder="تعديل الاسم المستعار">
+        <input type="text" id="waProfBioInput" class="wa-input" placeholder="تعديل النبذة (الإخبار)">
+        <div id="waProfStatusMsg" class="wa-status-msg wa-hidden"></div>
+        <div style="text-align: left;">
+          <button type="button" class="wa-btn-3d" onclick="saveWaProfile()">
+            <i class="fa-solid fa-check"></i> حفظ البروفايل
+          </button>
+        </div>
       </div>
     </div>
+
   </div>
 
-  <!-- نقاط السلايدر -->
-  <div class="slider-dots" id="sliderDots">
-    <span class="dot active"></span>
-    <span class="dot"></span>
-    <span class="dot"></span>
-    <span class="dot"></span>
-  </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      push,
+      update,
+      get,
+      remove,
+      onValue,
+      onChildAdded,
+      onDisconnect,
+      off
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  <!-- شريط الأقسام -->
-  <div class="cats" id="catsBar">
-    <div class="cat-item active" onclick="filterCat('all', this)">الكل</div>
-    <div class="cat-item" onclick="filterCat('watch', this)">ساعات</div>
-    <div class="cat-item" onclick="filterCat('phone', this)">موبايلات</div>
-    <div class="cat-item" onclick="filterCat('perfume', this)">عطور</div>
-    <div class="cat-item" onclick="filterCat('audio', this)">سماعات</div>
-    <div class="cat-item" onclick="filterCat('laptop', this)">لابتوبات</div>
-    <div class="cat-item" onclick="filterCat('clothes', this)">ملابس</div>
-  </div>
+    /* ===== إعدادات Firebase الجديدة + ImgBB ===== */
+    const IMGBB_API_KEY = "7bda3bf52a9ffd11f33da5310528457c";
 
-  <!-- رأس قسم الأكثر مبيعاً -->
-  <div class="section-header-row" id="productsSection">
-    <div class="sec-left-link" onclick="resetAllFilters()">عرض الكل</div>
-    <div class="sec-right-title" id="sectionTitleText">الأكثر مبيعاً <i class='bx bxs-hot' style="color:#f97316;"></i></div>
-  </div>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCcPa2lGLpReDRd5o6ACMBiQvuj9S8OkbA",
+      authDomain: "update-cd9a1.firebaseapp.com",
+      databaseURL: "https://update-cd9a1-default-rtdb.firebaseio.com",
+      projectId: "update-cd9a1",
+      storageBucket: "update-cd9a1.appspot.com",
+      messagingSenderId: "332948900001",
+      appId: "1:332948900001:android:f44931f1e1039bcb4048e0"
+    };
 
-  <!-- شبكة المنتجات (بطاقتين بالصف نفس الصورة) -->
-  <div class="products-grid" id="productsList">
-    <div class="glass-box" style="font-size:13px; text-align:center;">جاري تحميل المنتجات من الجدول...</div>
-  </div>
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
 
-</div>
+    const DEFAULT_AVATAR = "https://ui-avatars.com/api/?name=User&background=128c7e&color=fff";
+    const DEFAULT_COVER = "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&auto=format&fit=crop&q=60";
 
-<!-- الشريط السفلي -->
-<div class="bottom-tab-bar">
-  <div class="tab-item" id="tabProfile" onclick="openProfileModal()">
-    <span class="tab-icon"><i class='bx bxs-user' style="color:#0284c7;"></i></span>
-    حسابي
-  </div>
-  <div class="tab-item" id="tabOffers" onclick="filterBadgeOnly()">
-    <span class="tab-icon"><i class='bx bx-purchase-tag' style="color:#f59e0b;"></i></span>
-    العروض
-  </div>
-  <div class="tab-item" id="tabFav" onclick="openFavModal()">
-    <span class="tab-icon"><i class='bx bx-heart'></i></span>
-    <span class="tab-badge" id="favCount">0</span>
-    المفضلة
-  </div>
-  <div class="tab-item" id="tabCats" onclick="scrollToCats()">
-    <span class="tab-icon"><i class='bx bx-grid-alt'></i></span>
-    الأقسام
-  </div>
-  <div class="tab-item active-tab" id="tabHome" onclick="resetAllFilters()">
-    <span class="tab-icon"><i class='bx bx-home-alt'></i></span>
-    الرئيسية
-  </div>
-</div>
+    const COUNTRY_BY_CODE = {
+      "IQ": { name: "العراق", flag: "🇮🇶" },
+      "EG": { name: "مصر", flag: "🇪🇬" },
+      "SA": { name: "السعودية", flag: "🇸🇦" },
+      "JO": { name: "الأردن", flag: "🇯🇴" },
+      "AE": { name: "الإمارات", flag: "🇦🇪" },
+      "KW": { name: "الكويت", flag: "🇰🇼" },
+      "LB": { name: "لبنان", flag: "🇱🇧" },
+      "PS": { name: "فلسطين", flag: "🇵🇸" },
+      "QA": { name: "قطر", flag: "🇶🇦" },
+      "BH": { name: "البحرين", flag: "🇧🇭" },
+      "OM": { name: "عمان", flag: "🇴🇲" },
+      "YE": { name: "اليمن", flag: "🇾🇪" },
+      "SY": { name: "سوريا", flag: "🇸🇾" },
+      "MA": { name: "المغرب", flag: "🇲🇦" },
+      "DZ": { name: "الجزائر", flag: "🇩🇿" },
+      "TN": { name: "تونس", flag: "🇹🇳" },
+      "LY": { name: "ليبيا", flag: "🇱🇾" },
+      "SD": { name: "السودان", flag: "🇸🇩" }
+    };
 
-<!-- نافذة تفاصيل المنتج -->
-<div class="modal-bg" id="detailsModal" onclick="if(event.target===this) closeDetails()">
-  <div class="glass-box" style="max-width:390px; margin:15px auto; text-align:center;">
-    <button class="close-btn" onclick="closeDetails()">إغلاق <i class='bx bx-x'></i></button>
-    <div style="font-size:15px; font-weight:bold; color:#0f172a; padding-top:2px; text-align:right;">تفاصيل المنتج</div>
-    <div class="clear"></div>
-    <hr style="border:0; border-top:1px solid #cbd5e1; margin:8px 0;">
-    <div style="background:#f8fafc; border-radius:6px; padding:12px; border:1px solid #ffffff; margin:6px 0;">
-      <img id="detImg" src="" style="height:130px; object-fit:contain; mix-blend-mode:multiply;" alt="صورة المنتج">
-    </div>
-    <div id="detTitle" style="font-size:17px; font-weight:bold; color:#0f172a; margin:8px 0;"></div>
-    <div id="detDesc" style="font-size:13px; color:#475569; margin:8px 0; line-height:1.5;"></div>
-    <div id="detPrice" style="font-size:16px; font-weight:bold; color:#0f172a; margin:8px 0;"></div>
-    <button class="order-btn" id="detAddBtn" style="width:100%; background:linear-gradient(180deg, #1e293b 0%, #0f172a 100%);">أضف للسلة <i class='bx bx-cart-add'></i></button>
-  </div>
-</div>
+    let currentUser = null;
+    let myProfile = null;
+    let allUsersMap = {};
+    let onlineMap = {};
+    let activePeerUid = null;
+    let activeChatRef = null;
 
-<!-- نافذة المفضلة -->
-<div class="modal-bg" id="favModal" onclick="if(event.target===this) closeFavModal()">
-  <div class="glass-box" style="max-width:390px; margin:15px auto;">
-    <button class="close-btn" onclick="closeFavModal()">إغلاق <i class='bx bx-x'></i></button>
-    <div style="font-size:16px; font-weight:bold; color:#0f172a; padding-top:2px;">المنتجات المفضلة <i class='bx bxs-heart' style="color:#ef4444;"></i></div>
-    <div class="clear"></div>
-    <hr style="border:0; border-top:1px solid #cbd5e1; margin:8px 0;">
-    <div id="favListContainer" style="text-align:center; font-size:0;"></div>
-  </div>
-</div>
+    /* WebRTC State */
+    let localStream = null;
+    let peerConn = null;
+    let activeCallPath = null;
+    let pendingIncomingCall = null;
 
-<!-- نافذة سلة المشتريات (مع حقل رقم الهاتف) -->
-<div class="modal-bg" id="cartModal" onclick="if(event.target===this) closeCart()">
-  <div class="glass-box" style="max-width:390px; margin:15px auto;">
-    <button class="close-btn" onclick="closeCart()">إغلاق <i class='bx bx-x'></i></button>
-    <div style="font-size:16px; font-weight:bold; color:#0f172a; padding-top:2px;">سلة مشتريات BASHIR STORE</div>
-    <div class="clear"></div>
-    <hr style="border:0; border-top:1px solid #cbd5e1; margin:8px 0;">
-    <div id="cartItemsList"></div>
-    <div id="cartTotalText" style="font-weight:bold; color:#0f172a; margin:10px 0; font-size:15px; background:#e2e8f0; padding:8px; border-radius:6px; text-align:center;"></div>
-    <input type="text" class="modal-input" id="custName" placeholder="اسم الزبون الكامل">
-    <input type="text" class="modal-input" id="custAddress" placeholder="المحافظة / المنطقة / أقرب نقطة دالة">
-    <input type="tel" class="modal-input" id="custPhone" placeholder="رقم الهاتف (077XXXXXXXX)">
-    <input type="text" class="modal-input" id="custNote" placeholder="ملاحظات إضافية (القياس أو اللون المطلوب)">
-    <button class="order-btn" style="width:100%; margin-top:8px;" onclick="sendWhatsApp()">تأكيد وإرسال الطلب عبر واتساب <i class='bx bxl-whatsapp'></i></button>
-  </div>
-</div>
-
-<!-- نافذة الحساب الشخصي (مع حقل رقم الهاتف) -->
-<div class="modal-bg" id="profileModal" onclick="if(event.target===this) closeProfileModal()">
-  <div class="glass-box" style="max-width:390px; margin:15px auto;">
-    <button class="close-btn" onclick="closeProfileModal()">إغلاق <i class='bx bx-x'></i></button>
-    <div style="font-size:16px; font-weight:bold; color:#0f172a; padding-top:2px;">حسابي وعنوان التوصيل</div>
-    <div class="clear"></div>
-    <hr style="border:0; border-top:1px solid #cbd5e1; margin:8px 0;">
-    <input type="text" class="modal-input" id="profName" placeholder="الاسم الكامل">
-    <input type="text" class="modal-input" id="profAddress" placeholder="المحافظة / المنطقة / أقرب نقطة دالة">
-    <input type="tel" class="modal-input" id="profPhone" placeholder="رقم الهاتف (077XXXXXXXX)">
-    <button class="order-btn" style="width:100%; margin-top:8px; background:linear-gradient(180deg, #1e293b 0%, #0f172a 100%);" onclick="saveProfileData()">حفظ البيانات <i class='bx bx-check'></i></button>
-  </div>
-</div>
-
-<script>
-  var sheetCsvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT-X450HYCF5FuQ6yT8hDxzcBZZ0Q0F1HnliGDKArZFolgrHSlsE43HB5J7-dHDRUi0VJIaCoVGKY1a/pub?output=csv";
-  var myPhone = "9647708000240";
-  var cart = [];
-  var favs = [];
-  var productsData = [];
-  var heroIdx = 0;
-
-  function loadProductsFromSheet() {
-    var savedFavs = localStorage.getItem("bs_favs");
-    if (savedFavs) {
-      try { favs = JSON.parse(savedFavs); } catch(e) { favs = []; }
+    /* ===== دوال مساعدة ===== */
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
-    document.getElementById("favCount").innerText = favs.length;
 
-    fetch(sheetCsvUrl + "&t=" + new Date().getTime())
-      .then(function(res) { return res.text(); })
-      .then(function(text) {
-        var rows = text.split(/\r?\n/);
-        var html = "";
-        productsData = [];
-        for (var i = 1; i < rows.length; i++) {
-          if (!rows[i].trim()) continue;
-          var cols = rows[i].split(",");
-          if (cols.length < 7) continue;
-          var cat = cols[0].trim();
-          var badge = cols[1].trim();
-          var name = cols[2].trim();
-          var oldPrice = parseInt(cols[3].trim()) || 0;
-          var price = parseInt(cols[4].trim()) || 0;
-          var desc = cols[5].trim();
-          var img = cols[6].trim();
-          if (!name) continue;
+    function formatClock(ts) {
+      if (!ts) return "";
+      const d = new Date(ts);
+      return d.getHours().toString().padStart(2, "0") + ":" + d.getMinutes().toString().padStart(2, "0");
+    }
 
-          var idx = productsData.length;
-          productsData.push({cat: cat, badge: badge, name: name, oldPrice: oldPrice, price: price, desc: desc, img: img});
-
-          var isLiked = (favs.indexOf(name) !== -1);
-          var heartClass = isLiked ? "fav-btn liked" : "fav-btn";
-          var heartIcon = isLiked ? "<i class='bx bxs-heart'></i>" : "<i class='bx bx-heart'></i>";
-
-          html += '<div class="product-card" data-cat="' + cat + '" data-name="' + name + '" data-badge="' + badge + '">';
-          html += '  <div class="prod-top-bar">';
-          html += '    <div class="prod-badge-cell">';
-          if (badge) html += '<span class="ribbon">' + badge + '</span>';
-          html += '    </div>';
-          html += '    <div class="prod-fav-cell">';
-          html += '      <button class="' + heartClass + '" onclick="toggleFav(this,' + idx + ')">' + heartIcon + '</button>';
-          html += '    </div>';
-          html += '  </div>';
-          html += '  <div class="product-img-box" onclick="showDetails(' + idx + ')">';
-          html += '    <img src="' + img + '" class="product-img" alt="' + name + '">';
-          html += '  </div>';
-          html += '  <div class="product-title" onclick="showDetails(' + idx + ')">' + name + '</div>';
-          html += '  <div class="price-box">';
-          html += '    <span class="product-price">' + price.toLocaleString() + ' د.ع</span>';
-          if (oldPrice > 0) html += ' <span class="old-price">' + oldPrice.toLocaleString() + '</span>';
-          html += '  </div>';
-          html += '  <button class="add-btn" onclick="addToCart(' + idx + ')">أضف للسلة <i class="bx bx-cart-add"></i></button>';
-          html += '</div>';
+    function getCountryFlag(countryName) {
+      const clean = String(countryName || "").trim();
+      for (const code in COUNTRY_BY_CODE) {
+        if (clean.indexOf(COUNTRY_BY_CODE[code].name) !== -1) {
+          return COUNTRY_BY_CODE[code].flag;
         }
-        document.getElementById("productsList").innerHTML = html || "<div class='glass-box' style='font-size:14px;'>لا توجد منتجات في الجدول حالياً</div>";
-        if (productsData.length > 0) {
-          updateHeroBanner(0);
-          setInterval(function() {
-            heroIdx = (heroIdx + 1) % Math.min(productsData.length, 4);
-            updateHeroBanner(heroIdx);
-          }, 4000);
+      }
+      return "🌍";
+    }
+
+    async function detectAutoCountry() {
+      try {
+        const cached = JSON.parse(localStorage.getItem("wa_auto_country") || "null");
+        if (cached && cached.name && Date.now() - cached.ts < 86400000) return cached.name;
+      } catch (e) {}
+      try {
+        const res = await fetch("https://ipwho.is/");
+        const data = await res.json();
+        if (data && data.success && data.country_code) {
+          const cc = String(data.country_code).toUpperCase();
+          const name = COUNTRY_BY_CODE[cc] ? COUNTRY_BY_CODE[cc].name : (data.country || "العراق");
+          localStorage.setItem("wa_auto_country", JSON.stringify({ name, ts: Date.now() }));
+          return name;
         }
-      })
-      .catch(function() {
-        document.getElementById("productsList").innerHTML = "<div class='glass-box' style='font-size:14px;'>تعذر الاتصال بالجدول، تأكد من اتصال الإنترنت</div>";
+      } catch (e) {}
+      return "العراق";
+    }
+
+    async function uploadToImgBB(file) {
+      const formData = new FormData();
+      formData.append("image", file);
+      const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+        method: "POST",
+        body: formData
       });
-  }
-
-  function updateHeroBanner(index) {
-    if (!productsData[index]) return;
-    var p = productsData[index];
-    document.getElementById("heroImg").src = p.img;
-    document.getElementById("heroTitle").innerText = p.name;
-    var badgeEl = document.getElementById("heroBadge");
-    if (p.badge) {
-      badgeEl.innerText = p.badge;
-      badgeEl.style.display = "inline-block";
-    } else {
-      badgeEl.innerText = "مميز";
-      badgeEl.style.display = "inline-block";
-    }
-    var priceHtml = p.price.toLocaleString() + " د.ع";
-    if (p.oldPrice > 0) {
-      priceHtml += " (بدلاً من " + p.oldPrice.toLocaleString() + " د.ع)";
-    }
-    document.getElementById("heroPrice").innerText = priceHtml;
-    document.getElementById("heroBtn").onclick = function() { showDetails(index); };
-
-    var dots = document.getElementById("sliderDots").getElementsByClassName("dot");
-    for (var i = 0; i < dots.length; i++) {
-      if (i === index) dots[i].classList.add("active");
-      else dots[i].classList.remove("active");
-    }
-  }
-
-  function showToast(msg) {
-    var t = document.getElementById("toast-msg");
-    t.innerText = msg;
-    t.style.display = "block";
-    setTimeout(function() { t.style.display = "none"; }, 2200);
-  }
-
-  function toggleSideMenu() {
-    var menu = document.getElementById("side-menu");
-    menu.style.display = (menu.style.display === "block") ? "none" : "block";
-  }
-
-  function addToCart(idx) {
-    var p = productsData[idx];
-    if (!p) return;
-    var found = false;
-    for (var i = 0; i < cart.length; i++) {
-      if (cart[i].name === p.name) {
-        cart[i].qty += 1;
-        found = true;
-        break;
+      const json = await res.json();
+      if (!json.success || !json.data || !json.data.url) {
+        throw new Error("فشل رفع الصورة على ImgBB");
       }
+      return json.data.display_url || json.data.url;
     }
-    if (!found) {
-      cart.push({name: p.name, price: p.price, qty: 1});
+
+    function getChatId(uid1, uid2) {
+      return uid1 < uid2 ? `${uid1}_${uid2}` : `${uid2}_${uid1}`;
     }
-    updateCartBar();
-    showToast("تمت إضافة (" + p.name + ") للسلة");
-  }
 
-  function changeQty(index, delta) {
-    cart[index].qty += delta;
-    if (cart[index].qty <= 0) cart.splice(index, 1);
-    updateCartBar();
-    renderCartItems();
-    if (cart.length === 0) closeCart();
-  }
-
-  function removeFromCart(index) {
-    cart.splice(index, 1);
-    updateCartBar();
-    renderCartItems();
-    if (cart.length === 0) closeCart();
-  }
-
-  function updateCartBar() {
-    var count = 0;
-    for (var i = 0; i < cart.length; i++) {
-      count += cart[i].qty;
+    /* ===== المصادقة ===== */
+    function showAuthStatus(msg) {
+      const el = document.getElementById("authStatusMsg");
+      el.innerText = msg;
+      el.classList.remove("wa-hidden");
     }
-    document.getElementById("topCartCount").innerText = count;
-  }
 
-  function toggleFav(el, idx) {
-    var name = productsData[idx].name;
-    var fIdx = favs.indexOf(name);
-    if (fIdx === -1) {
-      favs.push(name);
-      el.classList.add("liked");
-      el.innerHTML = "<i class='bx bxs-heart'></i>";
-      showToast("تمت الإضافة للمفضلة");
-    } else {
-      favs.splice(fIdx, 1);
-      el.classList.remove("liked");
-      el.innerHTML = "<i class='bx bx-heart'></i>";
-      showToast("تمت الإزالة من المفضلة");
-    }
-    localStorage.setItem("bs_favs", JSON.stringify(favs));
-    document.getElementById("favCount").innerText = favs.length;
-  }
+    window.handleEmailLogin = async () => {
+      const email = document.getElementById("authEmailInput").value.trim();
+      const pass = document.getElementById("authPassInput").value;
+      if (!email || !pass) return showAuthStatus("يرجى إدخال البريد الإلكتروني وكلمة المرور");
+      try {
+        showAuthStatus("جاري تسجيل الدخول...");
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        showAuthStatus("خطأ بالدخول: " + e.message);
+      }
+    };
 
-  function removeFavFromModal(name) {
-    var fIdx = favs.indexOf(name);
-    if (fIdx !== -1) {
-      favs.splice(fIdx, 1);
-      localStorage.setItem("bs_favs", JSON.stringify(favs));
-      document.getElementById("favCount").innerText = favs.length;
-      var cards = document.getElementsByClassName("product-card");
-      for (var i = 0; i < cards.length; i++) {
-        if (cards[i].getAttribute("data-name") === name) {
-          var btn = cards[i].querySelector(".fav-btn");
-          if (btn) {
-            btn.classList.remove("liked");
-            btn.innerHTML = "<i class='bx bx-heart'></i>";
-          }
+    window.handleEmailRegister = async () => {
+      const name = document.getElementById("authNameInput").value.trim();
+      const email = document.getElementById("authEmailInput").value.trim();
+      const pass = document.getElementById("authPassInput").value;
+      if (!name || !email || pass.length < 6) {
+        return showAuthStatus("أدخل الاسم المستعار، البريد، وكلمة مرور من 6 أحرف على الأقل");
+      }
+      try {
+        showAuthStatus("جاري إنشاء الحساب...");
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        const country = await detectAutoCountry();
+        await set(ref(db, `users/${cred.user.uid}`), {
+          uid: cred.user.uid,
+          name: name,
+          email: email,
+          avatar: DEFAULT_AVATAR,
+          coverUrl: DEFAULT_COVER,
+          bio: "أهلاً بكم في واتساب صدفة حلوة",
+          city: country,
+          createdAt: Date.now()
+        });
+      } catch (e) {
+        showAuthStatus("تعذر إنشاء الحساب: " + e.message);
+      }
+    };
+
+    window.handleGoogleLogin = async () => {
+      try {
+        showAuthStatus("جاري الاتصال بحساب Google...");
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        showAuthStatus("تعذر الدخول عبر Google: " + e.code);
+      }
+    };
+
+    window.handleLogout = async () => {
+      if (currentUser) {
+        await remove(ref(db, `online/${currentUser.uid}`));
+      }
+      await signOut(auth);
+      location.reload();
+    };
+
+    /* ===== مراقبة حالة الدخول ===== */
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        document.getElementById("waAuthView").classList.remove("wa-hidden");
+        document.getElementById("waMainApp").classList.add("wa-hidden");
+        return;
+      }
+
+      currentUser = user;
+      document.getElementById("waAuthView").classList.add("wa-hidden");
+      document.getElementById("waMainApp").classList.remove("wa-hidden");
+
+      const userRef = ref(db, `users/${user.uid}`);
+      const snap = await get(userRef);
+      if (!snap.exists()) {
+        const country = await detectAutoCountry();
+        await set(userRef, {
+          uid: user.uid,
+          name: user.displayName || "مشترك جديد",
+          email: user.email || "",
+          avatar: user.photoURL || DEFAULT_AVATAR,
+          coverUrl: DEFAULT_COVER,
+          bio: "أهلاً بكم في واتساب صدفة حلوة",
+          city: country,
+          createdAt: Date.now()
+        });
+      }
+
+      /* حالة الاتصال المباشر */
+      const myOnlineRef = ref(db, `online/${user.uid}`);
+      await set(myOnlineRef, true);
+      onDisconnect(myOnlineRef).remove();
+
+      listenToMyProfile();
+      listenToUsersAndOnline();
+      listenToStatuses();
+      listenToIncomingCalls();
+    });
+
+    /* ===== التنقل بين التبويبات ===== */
+    window.switchWaTab = (tabName) => {
+      ["chats", "status", "calls", "profile"].forEach((t) => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById("waSec" + cap).classList.toggle("wa-hidden", t !== tabName);
+        document.getElementById("waTab" + cap).classList.toggle("active", t === tabName);
+      });
+    };
+
+    /* ===== البروفايل ===== */
+    function listenToMyProfile() {
+      onValue(ref(db, `users/${currentUser.uid}`), async (snap) => {
+        if (!snap.exists()) return;
+        myProfile = snap.val();
+        let city = myProfile.city || "";
+        if (!city) {
+          city = await detectAutoCountry();
+          await update(ref(db, `users/${currentUser.uid}`), { city });
         }
+        document.getElementById("waProfNameDisplay").innerText = myProfile.name || "مشترك";
+        document.getElementById("waProfBioDisplay").innerText = myProfile.bio || "أهلاً بكم في واتساب صدفة حلوة";
+        document.getElementById("waProfCountryBadge").innerText = `${city} ${getCountryFlag(city)}`;
+        document.getElementById("waProfAvatarImg").src = myProfile.avatar || DEFAULT_AVATAR;
+        document.getElementById("waProfCoverImg").src = myProfile.coverUrl || DEFAULT_COVER;
+      });
+    }
+
+    window.uploadProfilePhoto = async (type) => {
+      const inputId = type === "avatar" ? "waProfAvatarFile" : "waProfCoverFile";
+      const file = document.getElementById(inputId).files[0];
+      if (!file) return;
+      const msgEl = document.getElementById("waProfStatusMsg");
+      msgEl.innerText = "جاري رفع الصورة إلى ImgBB...";
+      msgEl.classList.remove("wa-hidden");
+      try {
+        const url = await uploadToImgBB(file);
+        const field = type === "avatar" ? { avatar: url } : { coverUrl: url };
+        await update(ref(db, `users/${currentUser.uid}`), field);
+        msgEl.innerText = "تم تحديث الصورة وحفظها بنجاح!";
+      } catch (e) {
+        msgEl.innerText = "فشل الرفع: " + e.message;
       }
-      renderFavModalList();
-      showToast("تمت الإزالة من المفضلة");
+    };
+
+    window.saveWaProfile = async () => {
+      const name = document.getElementById("waProfNameInput").value.trim();
+      const bio = document.getElementById("waProfBioInput").value.trim();
+      const msgEl = document.getElementById("waProfStatusMsg");
+      const updates = {};
+      if (name) updates.name = name;
+      if (bio) updates.bio = bio;
+      if (!Object.keys(updates).length) return;
+      await update(ref(db, `users/${currentUser.uid}`), updates);
+      document.getElementById("waProfNameInput").value = "";
+      document.getElementById("waProfBioInput").value = "";
+      msgEl.innerText = "تم حفظ التعديلات بنجاح!";
+      msgEl.classList.remove("wa-hidden");
+    };
+
+    /* ===== قائمة المشتركين والدردشة المباشرة ===== */
+    function listenToUsersAndOnline() {
+      onValue(ref(db, "users"), (snap) => {
+        allUsersMap = snap.val() || {};
+        renderUsersList();
+      });
+      onValue(ref(db, "online"), (snap) => {
+        onlineMap = snap.val() || {};
+        renderUsersList();
+        if (activePeerUid) updateActivePeerHeaderStatus();
+      });
     }
-  }
 
-  function openFavModal() {
-    setActiveTab("tabFav");
-    renderFavModalList();
-    document.getElementById("favModal").style.display = "block";
-  }
-
-  function renderFavModalList() {
-    var box = document.getElementById("favListContainer");
-    if (favs.length === 0) {
-      box.innerHTML = "<div style='padding:15px; text-align:center; font-size:13px; color:#475569;'>لم تقم بإضافة أي منتج للمفضلة بعد.</div>";
-      return;
-    }
-
-    var html = "";
-    var foundAny = false;
-    for (var i = 0; i < productsData.length; i++) {
-      var p = productsData[i];
-      if (favs.indexOf(p.name) !== -1) {
-        foundAny = true;
-        html += '<div class="fav-product-card">';
-        html += '  <div class="prod-top-bar">';
-        html += '    <div class="prod-badge-cell">';
-        if (p.badge) html += '<span class="ribbon">' + p.badge + '</span>';
-        html += '    </div>';
-        html += '    <div class="prod-fav-cell">';
-        html += '      <button class="fav-btn liked" onclick="removeFavFromModal(\'' + p.name.replace(/'/g, "\\'") + '\')" title="إزالة من المفضلة"><i class="bx bxs-heart"></i></button>';
-        html += '    </div>';
-        html += '  </div>';
-        html += '  <div class="product-img-box" onclick="closeFavModal(); showDetails(' + i + ');">';
-        html += '    <img src="' + p.img + '" class="product-img" alt="' + p.name + '">';
-        html += '  </div>';
-        html += '  <div class="product-title" onclick="closeFavModal(); showDetails(' + i + ');">' + p.name + '</div>';
-        html += '  <div class="price-box">';
-        html += '    <span class="product-price">' + p.price.toLocaleString() + ' د.ع</span>';
-        if (p.oldPrice > 0) html += ' <span class="old-price">' + p.oldPrice.toLocaleString() + '</span>';
-        html += '  </div>';
-        html += '  <button class="add-btn" onclick="addToCart(' + i + ')">أضف للسلة <i class="bx bx-cart-add"></i></button>';
-        html += '</div>';
+    function renderUsersList() {
+      const container = document.getElementById("waUsersListContainer");
+      const uids = Object.keys(allUsersMap).filter((u) => u !== currentUser.uid);
+      if (!uids.length) {
+        container.innerHTML = `<div class="wa-status-msg">لا يوجد مشتركون آخرون بعد. شارك الرابط مع أصدقائك لتبدأ الدردشة!</div>`;
+        return;
       }
+      container.innerHTML = uids.map((uid) => {
+        const u = allUsersMap[uid];
+        const isOnline = !!onlineMap[uid];
+        return `
+          <div class="wa-chat-row clearfix" onclick="openChatRoom('${uid}')">
+            <div class="wa-chat-meta-left">
+              <span class="wa-chat-time" style="color:${isOnline ? '#25d366' : '#667781'};">
+                ${isOnline ? 'متصل الآن' : 'غير متصل'}
+              </span>
+            </div>
+            <div class="wa-avatar-wrap">
+              <img src="${escapeHtml(u.avatar || DEFAULT_AVATAR)}" onerror="this.src='${DEFAULT_AVATAR}'" class="wa-avatar-img">
+              ${isOnline ? '<span class="wa-online-dot"></span>' : ''}
+            </div>
+            <div class="wa-chat-info">
+              <div class="wa-chat-name">${escapeHtml(u.name || 'مشترك')}</div>
+              <div class="wa-chat-preview">${escapeHtml(u.bio || 'اضغط لبدء المحادثة المباشرة')}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    if (!foundAny) {
-      box.innerHTML = "<div style='padding:15px; text-align:center; font-size:13px; color:#475569;'>جاري مزامنة المفضلة...</div>";
-    } else {
-      box.innerHTML = html;
+    function updateActivePeerHeaderStatus() {
+      const isOnline = !!onlineMap[activePeerUid];
+      document.getElementById("waActivePeerStatus").innerText = isOnline ? "متصل الآن" : "غير متصل";
+      document.getElementById("waActivePeerDot").classList.toggle("wa-hidden", !isOnline);
     }
-  }
 
-  function closeFavModal() { document.getElementById("favModal").style.display = "none"; }
+    window.openChatRoom = (peerUid) => {
+      activePeerUid = peerUid;
+      const peer = allUsersMap[peerUid] || {};
+      document.getElementById("waActivePeerName").innerText = peer.name || "مشترك";
+      document.getElementById("waActivePeerAvatar").src = peer.avatar || DEFAULT_AVATAR;
+      updateActivePeerHeaderStatus();
 
-  function showDetails(idx) {
-    var p = productsData[idx];
-    document.getElementById("detImg").src = p.img;
-    document.getElementById("detTitle").innerText = p.name;
-    document.getElementById("detDesc").innerText = p.desc;
-    document.getElementById("detPrice").innerText = "السعر: " + p.price.toLocaleString() + " د.ع";
-    document.getElementById("detAddBtn").onclick = function() { addToCart(idx); closeDetails(); };
-    document.getElementById("detailsModal").style.display = "block";
-  }
+      document.getElementById("waChatsListView").classList.add("wa-hidden");
+      document.getElementById("waChatRoomView").classList.remove("wa-hidden");
 
-  function closeDetails() { document.getElementById("detailsModal").style.display = "none"; }
+      if (activeChatRef) off(activeChatRef);
+      const chatId = getChatId(currentUser.uid, peerUid);
+      activeChatRef = ref(db, `chats/${chatId}/messages`);
 
-  function openCart() {
-    if (cart.length === 0) { alert("السلة فارغة، اختر منتجاً أولاً!"); return; }
-    renderCartItems();
-    document.getElementById("cartModal").style.display = "block";
-  }
+      onValue(activeChatRef, (snap) => {
+        const stage = document.getElementById("waMessagesStage");
+        const list = [];
+        if (snap.exists()) {
+          snap.forEach((child) => {
+            const val = child.val();
+            list.push({ id: child.key, ...val });
+            if (val.senderUid !== currentUser.uid && !val.read) {
+              update(ref(db, `chats/${chatId}/messages/${child.key}`), { read: true });
+            }
+          });
+        }
+        if (!list.length) {
+          stage.innerHTML = `<div class="wa-status-msg">ابدأ المحادثة الآن بإرسال أول رسالة 👋</div>`;
+          return;
+        }
+        stage.innerHTML = list.map((m) => {
+          const mine = m.senderUid === currentUser.uid;
+          return `
+            <div class="wa-msg-row clearfix">
+              <div class="${mine ? 'wa-msg-out' : 'wa-msg-in'}">
+                ${m.imageUrl ? `<img src="${escapeHtml(m.imageUrl)}" class="wa-msg-img" onclick="window.open('${escapeHtml(m.imageUrl)}','_blank')">` : ""}
+                ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ""}
+                <div class="wa-msg-meta">
+                  ${formatClock(m.timestamp)}
+                  ${mine ? `<span class="${m.read ? 'wa-ticks-read' : ''}">✓✓</span>` : ""}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+        stage.scrollTop = stage.scrollHeight;
+      });
+    };
 
-  function closeCart() { document.getElementById("cartModal").style.display = "none"; }
+    window.backToChatsList = () => {
+      if (activeChatRef) off(activeChatRef);
+      activePeerUid = null;
+      document.getElementById("waChatRoomView").classList.add("wa-hidden");
+      document.getElementById("waChatsListView").classList.remove("wa-hidden");
+    };
 
-  function renderCartItems() {
-    var html = "", total = 0;
-    for (var i = 0; i < cart.length; i++) {
-      var subTotal = cart[i].price * cart[i].qty;
-      total += subTotal;
-      html += '<div class="cart-item-row">';
-      html += '<button class="del-btn" onclick="removeFromCart(' + i + ')"><i class="bx bx-trash"></i> حذف</button>';
-      html += '<b>' + cart[i].name + '</b><br>';
-      html += '<span style="color:#475569; font-weight:bold;">' + subTotal.toLocaleString() + ' د.ع</span> ';
-      html += '<button class="qty-btn" onclick="changeQty(' + i + ', -1)">-</button>';
-      html += '<b>' + cart[i].qty + '</b>';
-      html += '<button class="qty-btn" onclick="changeQty(' + i + ', 1)">+</button>';
-      html += '<div class="clear"></div></div>';
-    }
-    document.getElementById("cartItemsList").innerHTML = html;
-    document.getElementById("cartTotalText").innerText = "المجموع الكلي: " + total.toLocaleString() + " د.ع";
-  }
+    window.sendWaMessage = async () => {
+      if (!activePeerUid) return;
+      const inp = document.getElementById("waMsgInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = "";
+      const chatId = getChatId(currentUser.uid, activePeerUid);
+      await push(ref(db, `chats/${chatId}/messages`), {
+        senderUid: currentUser.uid,
+        text: text,
+        timestamp: Date.now(),
+        read: false
+      });
+    };
 
-  function sendWhatsApp() {
-    var name = document.getElementById("custName").value.trim();
-    var address = document.getElementById("custAddress").value.trim();
-    var phone = document.getElementById("custPhone").value.trim();
-    var note = document.getElementById("custNote").value.trim();
-    if (!name || !address || !phone) { alert("يرجى كتابة الاسم والعنوان ورقم الهاتف لإتمام الطلب!"); return; }
-
-    localStorage.setItem("bs_name", name);
-    localStorage.setItem("bs_addr", address);
-    localStorage.setItem("bs_phone", phone);
-
-    var total = 0;
-    var msg = "مرحباً، طلب جديد من متجر BASHIR STORE:%0A%0A";
-    msg += "👤 الاسم: " + name + "%0A";
-    msg += "📍 العنوان: " + address + "%0A";
-    msg += "📱 الهاتف: " + phone + "%0A";
-    if (note !== "") msg += "📝 ملاحظات: " + note + "%0A";
-    msg += "%0A🛒 المنتجات المطلوبة:%0A";
-    for (var i = 0; i < cart.length; i++) {
-      var subTotal = cart[i].price * cart[i].qty;
-      total += subTotal;
-      msg += (i + 1) + "- " + cart[i].name + " (العدد: " + cart[i].qty + ") = " + subTotal.toLocaleString() + " د.ع%0A";
-    }
-    msg += "%0A💰 المجموع الكلي: " + total.toLocaleString() + " د.ع";
-    window.open("https://wa.me/" + myPhone + "?text=" + msg, "_blank");
-  }
-
-  function filterCat(cat, el) {
-    var items = document.getElementsByClassName("cat-item");
-    for (var i = 0; i < items.length; i++) items[i].classList.remove("active");
-    if (el) el.classList.add("active");
-    document.getElementById("sectionTitleText").innerHTML = (cat === "all") ? "الأكثر مبيعاً <i class='bx bxs-hot' style='color:#f97316;'></i>" : "قسم: " + el.innerText;
-    var cards = document.getElementsByClassName("product-card");
-    for (var j = 0; j < cards.length; j++) {
-      var cardCat = cards[j].getAttribute("data-cat");
-      cards[j].style.display = (cat === "all" || cardCat === cat) ? "inline-block" : "none";
-    }
-  }
-
-  function filterBadgeOnly() {
-    setActiveTab("tabOffers");
-    document.getElementById("sectionTitleText").innerHTML = "العروض الخاصة <i class='bx bx-purchase-tag' style='color:#f59e0b;'></i>";
-    var cards = document.getElementsByClassName("product-card");
-    for (var j = 0; j < cards.length; j++) {
-      var b = cards[j].getAttribute("data-badge");
-      cards[j].style.display = (b && b !== "") ? "inline-block" : "none";
-    }
-  }
-
-  function resetAllFilters() {
-    setActiveTab("tabHome");
-    document.getElementById("searchBox").value = "";
-    var items = document.getElementsByClassName("cat-item");
-    for (var i = 0; i < items.length; i++) items[i].classList.remove("active");
-    if (items[0]) items[0].classList.add("active");
-    document.getElementById("sectionTitleText").innerHTML = "الأكثر مبيعاً <i class='bx bxs-hot' style='color:#f97316;'></i>";
-    var cards = document.getElementsByClassName("product-card");
-    for (var j = 0; j < cards.length; j++) {
-      cards[j].style.display = "inline-block";
-    }
-  }
-
-  function filterProducts() {
-    var q = document.getElementById("searchBox").value.trim().toLowerCase();
-    var cards = document.getElementsByClassName("product-card");
-    for (var i = 0; i < cards.length; i++) {
-      var title = cards[i].getAttribute("data-name").toLowerCase();
-      cards[i].style.display = (title.indexOf(q) !== -1) ? "inline-block" : "none";
-    }
-  }
-
-  function scrollToCats() {
-    setActiveTab("tabCats");
-    document.getElementById("catsBar").scrollIntoView({behavior: "smooth"});
-  }
-
-  function setActiveTab(id) {
-    var tabs = ["tabProfile", "tabOffers", "tabFav", "tabCats", "tabHome"];
-    for (var i = 0; i < tabs.length; i++) {
-      var el = document.getElementById(tabs[i]);
-      if (el) {
-        if (tabs[i] === id) el.classList.add("active-tab");
-        else el.classList.remove("active-tab");
+    window.sendWaChatImage = async () => {
+      if (!activePeerUid) return;
+      const file = document.getElementById("waChatImageInput").files[0];
+      if (!file) return;
+      try {
+        const url = await uploadToImgBB(file);
+        const chatId = getChatId(currentUser.uid, activePeerUid);
+        await push(ref(db, `chats/${chatId}/messages`), {
+          senderUid: currentUser.uid,
+          imageUrl: url,
+          timestamp: Date.now(),
+          read: false
+        });
+      } catch (e) {
+        alert("تعذر إرسال الصورة: " + e.message);
+      } finally {
+        document.getElementById("waChatImageInput").value = "";
       }
+    };
+
+    /* ===== الحالات (Status) ===== */
+    window.onStatusImagePicked = () => {
+      const f = document.getElementById("waStatusImageInput").files[0];
+      const lbl = document.getElementById("waStatusPickedLabel");
+      if (f) {
+        lbl.innerText = "تم اختيار صورة للحالة: " + f.name;
+        lbl.classList.remove("wa-hidden");
+      } else {
+        lbl.classList.add("wa-hidden");
+      }
+    };
+
+    window.postWaStatus = async () => {
+      const inp = document.getElementById("waStatusInput");
+      const fileInput = document.getElementById("waStatusImageInput");
+      const text = inp.value.trim();
+      const file = fileInput.files[0];
+      if (!text && !file) return;
+
+      const btn = document.getElementById("waPostStatusBtn");
+      btn.disabled = true;
+      try {
+        let imageUrl = "";
+        if (file) {
+          imageUrl = await uploadToImgBB(file);
+        }
+        await push(ref(db, "statuses"), {
+          uid: currentUser.uid,
+          name: (myProfile && myProfile.name) || "مشترك",
+          avatar: (myProfile && myProfile.avatar) || DEFAULT_AVATAR,
+          text: text,
+          imageUrl: imageUrl,
+          timestamp: Date.now()
+        });
+        inp.value = "";
+        fileInput.value = "";
+        document.getElementById("waStatusPickedLabel").classList.add("wa-hidden");
+      } catch (e) {
+        alert("فشل نشر الحالة: " + e.message);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    function listenToStatuses() {
+      onValue(ref(db, "statuses"), (snap) => {
+        const box = document.getElementById("waStatusesList");
+        const arr = [];
+        if (snap.exists()) {
+          snap.forEach((child) => arr.push({ id: child.key, ...child.val() }));
+        }
+        arr.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        if (!arr.length) {
+          box.innerHTML = `<div class="wa-status-msg">لا توجد حالات منشورة حالياً</div>`;
+          return;
+        }
+        box.innerHTML = arr.map((s) => `
+          <div class="wa-status-card clearfix">
+            <div class="wa-chat-meta-left">
+              <span class="wa-chat-time">${formatClock(s.timestamp)}</span>
+            </div>
+            <div class="wa-avatar-wrap wa-status-ring" style="width:42px; height:42px;">
+              <img src="${escapeHtml(s.avatar || DEFAULT_AVATAR)}" onerror="this.src='${DEFAULT_AVATAR}'" class="wa-avatar-img">
+            </div>
+            <div class="wa-chat-info">
+              <div class="wa-chat-name">${escapeHtml(s.name)}</div>
+            </div>
+            <div class="clearfix"></div>
+            ${s.text ? `<div class="wa-status-text">${escapeHtml(s.text)}</div>` : ""}
+            ${s.imageUrl ? `<img src="${escapeHtml(s.imageUrl)}" class="wa-status-img" onclick="window.open('${escapeHtml(s.imageUrl)}','_blank')">` : ""}
+          </div>
+        `).join("");
+      });
     }
-  }
 
-  function openProfileModal() {
-    setActiveTab("tabProfile");
-    document.getElementById("profileModal").style.display = "block";
-  }
+    /* ===== الاتصال المباشر (WebRTC + Firebase Signaling) ===== */
+    function setupPeerConnection(callPath, isCaller) {
+      peerConn = new RTCPeerConnection({
+        iceServers: [
+          { urls: "stun:stun.l.google.com:19302" },
+          { urls: "stun:stun1.l.google.com:19302" }
+        ]
+      });
 
-  function closeProfileModal() { document.getElementById("profileModal").style.display = "none"; }
+      localStream.getTracks().forEach((tr) => peerConn.addTrack(tr, localStream));
 
-  function saveProfileData() {
-    var n = document.getElementById("profName").value.trim();
-    var a = document.getElementById("profAddress").value.trim();
-    var p = document.getElementById("profPhone").value.trim();
-    localStorage.setItem("bs_name", n);
-    localStorage.setItem("bs_addr", a);
-    localStorage.setItem("bs_phone", p);
-    document.getElementById("custName").value = n;
-    document.getElementById("custAddress").value = a;
-    document.getElementById("custPhone").value = p;
-    closeProfileModal();
-    showToast("تم حفظ بياناتك بنجاح");
-  }
+      peerConn.ontrack = (ev) => {
+        if (ev.streams && ev.streams[0]) {
+          document.getElementById("waRemoteVideo").srcObject = ev.streams[0];
+        }
+      };
 
-  function loadSavedProfile() {
-    var n = localStorage.getItem("bs_name") || "";
-    var a = localStorage.getItem("bs_addr") || "";
-    var p = localStorage.getItem("bs_phone") || "";
-    document.getElementById("profName").value = n;
-    document.getElementById("profAddress").value = a;
-    document.getElementById("profPhone").value = p;
-    document.getElementById("custName").value = n;
-    document.getElementById("custAddress").value = a;
-    document.getElementById("custPhone").value = p;
-  }
+      const myCandNode = isCaller ? "callerCandidates" : "calleeCandidates";
+      const peerCandNode = isCaller ? "calleeCandidates" : "callerCandidates";
 
-  window.onload = function() {
-    loadSavedProfile();
-    loadProductsFromSheet();
-  };
-</script>
+      peerConn.onicecandidate = (ev) => {
+        if (ev.candidate) {
+          push(ref(db, `${callPath}/${myCandNode}`), ev.candidate.toJSON());
+        }
+      };
 
+      onChildAdded(ref(db, `${callPath}/${peerCandNode}`), (snap) => {
+        const cand = snap.val();
+        if (cand && peerConn && peerConn.remoteDescription) {
+          peerConn.addIceCandidate(new RTCIceCandidate(cand)).catch(() => {});
+        }
+      });
+    }
+
+    window.startCallWithActivePeer = async (withVideo) => {
+      if (!activePeerUid) return;
+      switchWaTab("calls");
+      const statusEl = document.getElementById("waCallStatus");
+      try {
+        await endWaCall(true);
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
+          video: withVideo ? { facingMode: "user" } : false
+        });
+        document.getElementById("waLocalVideo").srcObject = localStream;
+
+        activeCallPath = `calls/${activePeerUid}`;
+        setupPeerConnection(activeCallPath, true);
+
+        const offer = await peerConn.createOffer();
+        await peerConn.setLocalDescription(offer);
+
+        await set(ref(db, activeCallPath), {
+          callerUid: currentUser.uid,
+          callerName: (myProfile && myProfile.name) || "مشترك",
+          video: !!withVideo,
+          status: "ringing",
+          offer: { type: offer.type, sdp: offer.sdp },
+          timestamp: Date.now()
+        });
+
+        statusEl.innerText = "جاري الرنين بانتظار رد الطرف الآخر...";
+
+        onValue(ref(db, `${activeCallPath}/answer`), async (snap) => {
+          const ans = snap.val();
+          if (ans && peerConn && !peerConn.remoteDescription) {
+            await peerConn.setRemoteDescription(new RTCSessionDescription(ans));
+            statusEl.innerText = "تم الاتصال بنجاح ✓";
+          }
+        });
+      } catch (e) {
+        statusEl.innerText = "تعذر بدء الاتصال: " + e.message;
+      }
+    };
+
+    function listenToIncomingCalls() {
+      onValue(ref(db, `calls/${currentUser.uid}`), (snap) => {
+        const data = snap.val();
+        const modal = document.getElementById("waIncomingCallBox");
+        if (data && data.status === "ringing" && data.callerUid !== currentUser.uid) {
+          pendingIncomingCall = data;
+          document.getElementById("waIncomingCallerName").innerText = data.callerName || "مشترك";
+          document.getElementById("waIncomingCallType").innerText = data.video ? "مكالمة فيديو مباشرة" : "مكالمة صوتية مباشرة";
+          modal.classList.remove("wa-hidden");
+        } else {
+          modal.classList.add("wa-hidden");
+        }
+      });
+    }
+
+    window.acceptIncomingCall = async () => {
+      if (!pendingIncomingCall) return;
+      document.getElementById("waIncomingCallBox").classList.add("wa-hidden");
+      switchWaTab("calls");
+      const statusEl = document.getElementById("waCallStatus");
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
+          video: pendingIncomingCall.video ? { facingMode: "user" } : false
+        });
+        document.getElementById("waLocalVideo").srcObject = localStream;
+
+        activeCallPath = `calls/${currentUser.uid}`;
+        setupPeerConnection(activeCallPath, false);
+
+        await peerConn.setRemoteDescription(new RTCSessionDescription(pendingIncomingCall.offer));
+        const answer = await peerConn.createAnswer();
+        await peerConn.setLocalDescription(answer);
+
+        await update(ref(db, activeCallPath), {
+          status: "connected",
+          answer: { type: answer.type, sdp: answer.sdp }
+        });
+        statusEl.innerText = "تم الاتصال بنجاح ✓";
+      } catch (e) {
+        statusEl.innerText = "فشل الرد على المكالمة: " + e.message;
+      }
+    };
+
+    window.rejectIncomingCall = async () => {
+      document.getElementById("waIncomingCallBox").classList.add("wa-hidden");
+      pendingIncomingCall = null;
+      await remove(ref(db, `calls/${currentUser.uid}`));
+    };
+
+    window.endWaCall = async (silent) => {
+      if (localStream) {
+        localStream.getTracks().forEach((t) => t.stop());
+        localStream = null;
+      }
+      if (peerConn) {
+        peerConn.close();
+        peerConn = null;
+      }
+      if (activeCallPath) {
+        await remove(ref(db, activeCallPath));
+        activeCallPath = null;
+      }
+      document.getElementById("waLocalVideo").srcObject = null;
+      document.getElementById("waRemoteVideo").srcObject = null;
+      if (!silent) {
+        document.getElementById("waCallStatus").innerText = "تم إنهاء المكالمة";
+      }
+    };
+  </script>
 </body>
 </html>
