@@ -22,14 +22,60 @@ let viewedProfileUid = null;
 let activePeerUid = null;
 let activeChatRef = null;
 
+/* Notifications */
+let unreadBySender = {};
+let missedCallsList = [];
+let seenNotifIds = new Set();
+let toastTimer = null;
+
 /* WebRTC */
 let localStream = null;
+let remoteMediaStream = null;
 let peerConn = null;
 let activeCallPath = null;
+let activeCallTargetUid = null;
+let activeCallWasAnswered = false;
+let activeCallIsVideo = false;
 let pendingIncomingCall = null;
 let iceQueue = [];
 let activeCallAnswerRef = null;
 let activePeerCandRef = null;
+
+/* ===== صوت تنبيه خفيف ===== */
+function playNotifySound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.25);
+  } catch (e) {}
+}
+
+function showToast(title, text, isMissed, onClickFn) {
+  const el = document.getElementById("waToast");
+  const icon = document.getElementById("waToastIcon");
+  document.getElementById("waToastTitle").innerText = title;
+  document.getElementById("waToastText").innerText = text;
+  el.classList.toggle("missed", !!isMissed);
+  icon.className = isMissed ? "fa-solid fa-phone-missed" : "fa-solid fa-comment-dots";
+  el.classList.remove("hidden");
+  el.onclick = () => {
+    el.classList.add("hidden");
+    if (onClickFn) onClickFn();
+  };
+  playNotifySound();
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 4500);
+}
 
 /* ===== التنقل بين التبويبات ===== */
 function switchTab(tabName) {
@@ -39,6 +85,9 @@ function switchTab(tabName) {
   ["chats", "status", "calls", "profile"].forEach((t) => {
     document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
   });
+  if (tabName === "calls") {
+    markMissedCallsRead();
+  }
 }
 
 document.querySelectorAll(".wa-tab-btn").forEach((btn) => {
@@ -54,11 +103,9 @@ document.querySelectorAll(".wa-tab-btn").forEach((btn) => {
 document.getElementById("quickProfileBtn").onclick = () => {
   if (currentUser) openUserProfile(currentUser.uid);
 };
-
 document.getElementById("backToMyProfBtn").onclick = () => {
   if (currentUser) openUserProfile(currentUser.uid);
 };
-
 document.getElementById("logoutBtn").onclick = async () => {
   if (currentUser) await dbApi.remove(dbApi.ref(db, `online/${currentUser.uid}`));
   await authApi.signOut(auth);
@@ -97,13 +144,140 @@ authApi.onAuthStateChanged(auth, async (user) => {
     listenToUsersAndOnline();
     listenToStatuses();
     listenToIncomingCalls();
+    listenToNotifications();
   } catch (err) {
     document.getElementById("usersListContainer").innerHTML =
       `<div class="wa-info-banner" style="color:#c0392b;">خطأ في الاتصال: ${err.message}</div>`;
   }
 });
 
-/* ===== البروفايل (يعرض ملفك أو ملف أي مستخدم) ===== */
+/* ===== التنبيهات (الرسائل + المكالمات الفائتة) ===== */
+async function sendNotification(targetUid, payload) {
+  if (!targetUid || targetUid === currentUser.uid) return;
+  try {
+    await dbApi.push(dbApi.ref(db, `notifications/${targetUid}`), {
+      ...payload,
+      fromUid: currentUser.uid,
+      fromName: (myProfile && myProfile.name) || "مشترك",
+      timestamp: Date.now(),
+      read: false
+    });
+  } catch (e) {}
+}
+
+function listenToNotifications() {
+  dbApi.onValue(dbApi.ref(db, `notifications/${currentUser.uid}`), (snap) => {
+    unreadBySender = {};
+    missedCallsList = [];
+    let totalUnreadMsgs = 0;
+    let totalUnreadMissed = 0;
+
+    if (snap.exists()) {
+      snap.forEach((child) => {
+        const id = child.key;
+        const n = child.val();
+        if (!n) return;
+
+        const isNew = !seenNotifIds.has(id);
+        seenNotifIds.add(id);
+
+        if (n.type === "message" && !n.read) {
+          if (activePeerUid === n.fromUid) {
+            dbApi.update(dbApi.ref(db, `notifications/${currentUser.uid}/${id}`), { read: true });
+          } else {
+            unreadBySender[n.fromUid] = (unreadBySender[n.fromUid] || 0) + 1;
+            totalUnreadMsgs++;
+            if (isNew && Date.now() - (n.timestamp || 0) < 15000) {
+              showToast(`لديك رسالة جديدة من ${n.fromName}`, n.text || "📷 صورة", false, () => {
+                switchTab("chats");
+                openChatRoom(n.fromUid);
+              });
+            }
+          }
+        } else if (n.type === "missed_call") {
+          missedCallsList.push({ id, ...n });
+          if (!n.read) {
+            totalUnreadMissed++;
+            if (isNew && Date.now() - (n.timestamp || 0) < 15000) {
+              showToast(
+                `لديك مكالمة ${n.video ? "فيديو " : ""}فائتة`,
+                `من ${n.fromName}`,
+                true,
+                () => switchTab("calls")
+              );
+            }
+          }
+        }
+      });
+    }
+
+    const chatsBadge = document.getElementById("chatsBadge");
+    chatsBadge.innerText = totalUnreadMsgs;
+    chatsBadge.classList.toggle("hidden", totalUnreadMsgs === 0);
+
+    const callsBadge = document.getElementById("callsBadge");
+    callsBadge.innerText = totalUnreadMissed;
+    callsBadge.classList.toggle("hidden", totalUnreadMissed === 0);
+
+    renderUsersList();
+    renderMissedCalls();
+  });
+}
+
+async function markSenderMsgsRead(senderUid) {
+  const snap = await dbApi.get(dbApi.ref(db, `notifications/${currentUser.uid}`));
+  if (!snap.exists()) return;
+  snap.forEach((child) => {
+    const n = child.val();
+    if (n && n.type === "message" && n.fromUid === senderUid && !n.read) {
+      dbApi.update(dbApi.ref(db, `notifications/${currentUser.uid}/${child.key}`), { read: true });
+    }
+  });
+}
+
+async function markMissedCallsRead() {
+  if (!currentUser) return;
+  const snap = await dbApi.get(dbApi.ref(db, `notifications/${currentUser.uid}`));
+  if (!snap.exists()) return;
+  snap.forEach((child) => {
+    const n = child.val();
+    if (n && n.type === "missed_call" && !n.read) {
+      dbApi.update(dbApi.ref(db, `notifications/${currentUser.uid}/${child.key}`), { read: true });
+    }
+  });
+}
+
+function renderMissedCalls() {
+  const box = document.getElementById("missedCallsList");
+  if (!missedCallsList.length) {
+    box.innerHTML = `<div class="wa-info-banner" style="margin:0;">لا توجد مكالمات فائتة</div>`;
+    return;
+  }
+  const sorted = [...missedCallsList].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+  box.innerHTML = sorted.map((m) => `
+    <div class="wa-missed-card">
+      <div>
+        <div style="font-weight:800; font-size:13.5px; color:#991b1b;">
+          <i class="fa-solid ${m.video ? "fa-video" : "fa-phone-missed"}"></i>
+          مكالمة ${m.video ? "فيديو " : ""}فائتة من ${escapeHtml(m.fromName)}
+        </div>
+        <div style="font-size:11px; color:#667781; margin-top:2px;">${formatClock(m.timestamp)}</div>
+      </div>
+      <button type="button" class="wa-btn green" style="padding:6px 10px; font-size:12px;" data-callback="${m.fromUid}" data-vid="${m.video ? "1" : "0"}">
+        <i class="fa-solid fa-phone"></i> معاودة
+      </button>
+    </div>
+  `).join("");
+
+  box.querySelectorAll("[data-callback]").forEach((btn) => {
+    btn.onclick = () => {
+      activePeerUid = btn.dataset.callback;
+      startCall(btn.dataset.vid === "1");
+    };
+  });
+}
+
+/* ===== البروفايل ===== */
 function openUserProfile(uid) {
   viewedProfileUid = uid;
   switchTab("profile");
@@ -148,7 +322,6 @@ function renderViewedProfile() {
     };
   }
 
-  /* عرض حالات هذا المستخدم داخل بروفايله */
   const userStatuses = allStatusesList.filter((s) => s.uid === viewedProfileUid);
   const box = document.getElementById("profUserStatuses");
   if (!userStatuses.length) {
@@ -231,6 +404,7 @@ function renderUsersList() {
   box.innerHTML = uids.map((uid) => {
     const u = allUsersMap[uid];
     const isOnline = !!onlineMap[uid];
+    const unread = unreadBySender[uid] || 0;
     return `
       <div class="wa-chat-item">
         <div class="wa-avatar-wrap" data-prof="${uid}" title="عرض البروفايل">
@@ -240,7 +414,10 @@ function renderUsersList() {
         <div class="wa-chat-body" data-chat="${uid}">
           <div class="wa-chat-top">
             <span class="wa-chat-name">${escapeHtml(u.name || "مشترك")}</span>
-            <span class="wa-chat-status-lbl ${isOnline ? "online" : ""}">${isOnline ? "متصل الآن" : "غير متصل"}</span>
+            <div>
+              ${unread > 0 ? `<span class="wa-badge-count">${unread}</span>` : ""}
+              <span class="wa-chat-status-lbl ${isOnline ? "online" : ""}">${isOnline ? "متصل الآن" : "غير متصل"}</span>
+            </div>
           </div>
           <div class="wa-chat-preview">${escapeHtml(u.bio || "اضغط لبدء المحادثة")}</div>
         </div>
@@ -264,6 +441,8 @@ function updatePeerHeader() {
 
 function openChatRoom(peerUid) {
   activePeerUid = peerUid;
+  markSenderMsgsRead(peerUid);
+
   const peer = allUsersMap[peerUid] || {};
   document.getElementById("peerName").innerText = peer.name || "مشترك";
   document.getElementById("peerAvatar").src = peer.avatar || DEFAULT_AVATAR;
@@ -332,6 +511,7 @@ async function sendTextMessage() {
     timestamp: Date.now(),
     read: false
   });
+  await sendNotification(activePeerUid, { type: "message", text });
 }
 
 document.getElementById("sendMsgBtn").onclick = sendTextMessage;
@@ -352,6 +532,7 @@ document.getElementById("chatImageInput").onchange = async (e) => {
       timestamp: Date.now(),
       read: false
     });
+    await sendNotification(activePeerUid, { type: "message", text: "📷 أرسل لك صورة" });
   } catch (err) {
     alert("فشل إرسال الصورة: " + err.message);
   } finally {
@@ -451,7 +632,7 @@ function listenToStatuses() {
   });
 }
 
-/* ===== المكالمات المباشرة (مع إصلاح الصوت و ICE Queue) ===== */
+/* ===== المكالمات المباشرة (إصلاح الفيديو والصوت + المكالمات الفائتة) ===== */
 async function flushIceQueue() {
   if (!peerConn || !peerConn.remoteDescription) return;
   while (iceQueue.length) {
@@ -464,6 +645,13 @@ async function flushIceQueue() {
 
 function setupPeerConnection(callPath, isCaller) {
   iceQueue = [];
+  remoteMediaStream = new MediaStream();
+
+  const remoteVid = document.getElementById("remoteVideo");
+  const remoteAud = document.getElementById("remoteAudio");
+  remoteVid.srcObject = remoteMediaStream;
+  remoteAud.srcObject = remoteMediaStream;
+
   peerConn = new RTCPeerConnection({
     iceServers: [
       { urls: "stun:stun.l.google.com:19302" },
@@ -475,12 +663,10 @@ function setupPeerConnection(callPath, isCaller) {
   localStream.getTracks().forEach((tr) => peerConn.addTrack(tr, localStream));
 
   peerConn.ontrack = (ev) => {
-    const stream = ev.streams && ev.streams[0];
-    if (!stream) return;
-    const remoteVid = document.getElementById("remoteVideo");
-    const remoteAud = document.getElementById("remoteAudio");
-    remoteVid.srcObject = stream;
-    remoteAud.srcObject = stream;
+    if (ev.track) {
+      remoteMediaStream.addTrack(ev.track);
+    }
+    remoteVid.play().catch(() => {});
     remoteAud.play().catch(() => {});
   };
 
@@ -513,14 +699,22 @@ async function startCall(withVideo) {
     await endCall(true);
     localStream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true },
-      video: withVideo ? { facingMode: "user" } : false
+      video: withVideo ? { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } : false
     });
-    document.getElementById("localVideo").srcObject = localStream;
+    const localVid = document.getElementById("localVideo");
+    localVid.srcObject = localStream;
+    localVid.play().catch(() => {});
 
+    activeCallTargetUid = activePeerUid;
+    activeCallWasAnswered = false;
+    activeCallIsVideo = !!withVideo;
     activeCallPath = `calls/${activePeerUid}`;
     setupPeerConnection(activeCallPath, true);
 
-    const offer = await peerConn.createOffer();
+    const offer = await peerConn.createOffer({
+      offerToReceiveAudio: true,
+      offerToReceiveVideo: !!withVideo
+    });
     await peerConn.setLocalDescription(offer);
 
     await dbApi.set(dbApi.ref(db, activeCallPath), {
@@ -532,19 +726,20 @@ async function startCall(withVideo) {
       timestamp: Date.now()
     });
 
-    statusEl.innerText = "جاري الرنين بانتظار رد الطرف الآخر...";
+    statusEl.innerText = withVideo ? "جاري اتصال الفيديو بانتظار الرد..." : "جاري الرنين بانتظار الرد...";
 
     activeCallAnswerRef = dbApi.ref(db, `${activeCallPath}/answer`);
     dbApi.onValue(activeCallAnswerRef, async (snap) => {
       const ans = snap.val();
       if (ans && peerConn && !peerConn.remoteDescription) {
+        activeCallWasAnswered = true;
         await peerConn.setRemoteDescription(new RTCSessionDescription(ans));
         await flushIceQueue();
         statusEl.innerText = "تم الاتصال بنجاح ✓";
       }
     });
   } catch (e) {
-    statusEl.innerText = "تعذر بدء الاتصال: " + e.message;
+    statusEl.innerText = "تعذر بدء الاتصال (تأكد من صلاحية الكاميرا والمايك): " + e.message;
   }
 }
 
@@ -560,6 +755,7 @@ function listenToIncomingCalls() {
       document.getElementById("incomingCallerName").innerText = data.callerName || "مشترك";
       document.getElementById("incomingCallType").innerText = data.video ? "مكالمة فيديو مباشرة" : "مكالمة صوتية مباشرة";
       modal.classList.remove("hidden");
+      playNotifySound();
     } else {
       modal.classList.add("hidden");
     }
@@ -574,10 +770,14 @@ document.getElementById("acceptCallBtn").onclick = async () => {
   try {
     localStream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true },
-      video: pendingIncomingCall.video ? { facingMode: "user" } : false
+      video: pendingIncomingCall.video ? { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } : false
     });
-    document.getElementById("localVideo").srcObject = localStream;
+    const localVid = document.getElementById("localVideo");
+    localVid.srcObject = localStream;
+    localVid.play().catch(() => {});
 
+    activeCallTargetUid = null;
+    activeCallWasAnswered = true;
     activeCallPath = `calls/${currentUser.uid}`;
     setupPeerConnection(activeCallPath, false);
 
@@ -593,7 +793,7 @@ document.getElementById("acceptCallBtn").onclick = async () => {
     });
     statusEl.innerText = "تم الاتصال بنجاح ✓";
   } catch (e) {
-    statusEl.innerText = "فشل الرد: " + e.message;
+    statusEl.innerText = "فشل الرد (فعّل صلاحية الكاميرا والمايك من إعدادات كروم): " + e.message;
   }
 };
 
@@ -604,6 +804,14 @@ document.getElementById("rejectCallBtn").onclick = async () => {
 };
 
 async function endCall(silent) {
+  /* إذا أغلق المتصل الخط قبل أن يرد الطرف الثاني -> نسجل مكالمة فائتة */
+  if (!silent && activeCallTargetUid && !activeCallWasAnswered) {
+    await sendNotification(activeCallTargetUid, {
+      type: "missed_call",
+      video: activeCallIsVideo
+    });
+  }
+
   if (activeCallAnswerRef) {
     dbApi.off(activeCallAnswerRef);
     activeCallAnswerRef = null;
@@ -624,7 +832,10 @@ async function endCall(silent) {
     await dbApi.remove(dbApi.ref(db, activeCallPath));
     activeCallPath = null;
   }
+  activeCallTargetUid = null;
+  activeCallWasAnswered = false;
   iceQueue = [];
+  remoteMediaStream = null;
   document.getElementById("localVideo").srcObject = null;
   document.getElementById("remoteVideo").srcObject = null;
   document.getElementById("remoteAudio").srcObject = null;
