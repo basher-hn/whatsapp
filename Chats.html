@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>صدفة حلوة - ستايل واتساب متكامل</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #dce8e4 0%, #e9f2ef 100%);
+      color: #111b21;
+    }
+
+    .clearfix::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    .wa-hidden {
+      display: none !important;
+    }
+
+    /* ===== الحاوية الرئيسية ===== */
+    .wa-app-container {
+      max-width: 520px;
+      margin: 6px auto;
+      padding: 8px;
+    }
+
+    /* ===== الصندوق الزجاجي 3D العام ===== */
+    .wa-glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(236, 245, 242, 0.88));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: 6px 6px 14px rgba(7, 94, 84, 0.14), -5px -5px 12px rgba(255, 255, 255, 0.9);
+      text-align: right;
+    }
+
+    /* ===== الهيدر العلوي بستايل الواتساب 3D ===== */
+    .wa-top-header {
+      background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 5px 14px rgba(7, 94, 84, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .wa-brand-title {
+      float: right;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 4px 6px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    .wa-top-actions {
+      float: left;
+    }
+
+    .wa-icon-btn {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 6px 9px;
+      margin: 2px;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    /* ===== شريط التبويبات الرئيسي (جدول بدون flex) ===== */
+    .wa-tabs-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      margin-top: 8px;
+      background: rgba(0, 0, 0, 0.16);
+      border-radius: 6px;
+      padding: 3px;
+    }
+
+    .wa-tab-cell {
+      display: table-cell;
+      padding: 2px;
+      text-align: center;
+    }
+
+    .wa-tab-btn {
+      display: block;
+      width: 100%;
+      padding: 8px 4px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #d9f3ee;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wa-tab-btn.active {
+      background: linear-gradient(135deg, #25d366 0%, #1da851 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    /* ===== قائمة المحادثات (Chats List) ===== */
+    .wa-chat-row {
+      background: linear-gradient(145deg, #ffffff, #f1f7f5);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-right: 4px solid #128c7e;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: 4px 4px 10px rgba(7, 94, 84, 0.1), -4px -4px 10px #ffffff;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .wa-avatar-wrap {
+      position: relative;
+      float: right;
+      width: 48px;
+      height: 48px;
+      padding: 2px;
+      margin-left: 10px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #d1e7e2;
+      box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .wa-avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .wa-online-dot {
+      position: absolute;
+      bottom: -2px;
+      left: -2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #25d366;
+      border: 2px solid #ffffff;
+    }
+
+    .wa-chat-meta-left {
+      float: left;
+      text-align: left;
+    }
+
+    .wa-chat-time {
+      font-size: 10px;
+      color: #667781;
+      font-weight: 700;
+      display: block;
+    }
+
+    .wa-unread-badge {
+      display: inline-block;
+      margin-top: 4px;
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(37, 211, 102, 0.35);
+    }
+
+    .wa-chat-info {
+      overflow: hidden;
+      padding-top: 2px;
+    }
+
+    .wa-chat-name {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #075e54;
+    }
+
+    .wa-chat-preview {
+      font-size: 11.5px;
+      color: #54656f;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ===== نافذة الدردشة المباشرة ===== */
+    .wa-room-header {
+      background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: 0 4px 10px rgba(7, 94, 84, 0.25);
+    }
+
+    .wa-messages-stage {
+      height: 290px;
+      overflow-y: auto;
+      background-color: #efeae2;
+      background-image: radial-gradient(rgba(7, 94, 84, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.12), inset -3px -3px 8px rgba(255, 255, 255, 0.7);
+    }
+
+    .wa-msg-row {
+      margin: 6px 0;
+    }
+
+    .wa-msg-out {
+      display: inline-block;
+      float: right;
+      max-width: 82%;
+      background: linear-gradient(145deg, #dcf8c6 0%, #c8f3b0 100%);
+      color: #111b21;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .wa-msg-in {
+      display: inline-block;
+      float: left;
+      max-width: 82%;
+      background: linear-gradient(145deg, #ffffff 0%, #f5f7f8 100%);
+      color: #111b21;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.09), inset 0 1px 0 #ffffff;
+    }
+
+    .wa-msg-meta {
+      font-size: 10px;
+      color: #667781;
+      text-align: left;
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .wa-ticks-read {
+      color: #0284c7;
+      font-weight: 900;
+    }
+
+    /* ===== شريط الإدخال السفلي ===== */
+    .wa-compose-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    .wa-compose-input-cell {
+      display: table-cell;
+      vertical-align: middle;
+      padding: 2px;
+    }
+
+    .wa-compose-btn-cell {
+      display: table-cell;
+      width: 78px;
+      vertical-align: middle;
+      padding: 2px;
+      text-align: center;
+    }
+
+    .wa-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px;
+      margin: 6px 0;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: #ffffff;
+      color: #111b21;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 12.5px;
+      text-align: right;
+      box-shadow: inset 2px 2px 5px rgba(7, 94, 84, 0.12), inset -2px -2px 5px #ffffff;
+    }
+
+    .wa-btn-3d {
+      display: inline-block;
+      padding: 8px 12px;
+      margin: 6px 2px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(18, 140, 126, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .wa-btn-dark {
+      background: linear-gradient(135deg, #075e54 0%, #054c44 100%);
+    }
+
+    .wa-btn-danger {
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    }
+
+    /* ===== قسم الحالة (Status) ===== */
+    .wa-status-card {
+      background: linear-gradient(145deg, #ffffff, #eef6f3);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-right: 4px solid #25d366;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      box-shadow: 4px 4px 10px rgba(7, 94, 84, 0.1), -4px -4px 10px #ffffff;
+      text-align: right;
+    }
+
+    .wa-status-ring {
+      border: 2px solid #25d366;
+    }
+
+    .wa-status-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #111b21;
+      margin-top: 6px;
+      line-height: 1.55;
+      background: #f5f9f8;
+      border-radius: 6px;
+      padding: 8px;
+    }
+
+    /* ===== قسم المكالمات المباشرة (WebRTC) ===== */
+    .wa-call-banner {
+      background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 6px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .wa-video-table {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    .wa-video-cell {
+      display: table-cell;
+      padding: 4px;
+    }
+
+    .wa-video-frame {
+      width: 100%;
+      height: 155px;
+      background: #0b141a;
+      border-radius: 6px;
+      border: 2px solid #ffffff;
+      object-fit: cover;
+      display: block;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ===== قسم البروفايل ===== */
+    .wa-profile-cover {
+      width: 100%;
+      height: 130px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+      border: 2px solid #ffffff;
+      background: linear-gradient(135deg, #075e54, #25d366);
+    }
+
+    .wa-profile-avatar-box {
+      float: right;
+      width: 78px;
+      height: 78px;
+      padding: 3px;
+      margin: -34px 8px 6px 10px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #d1e7e2;
+      box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .wa-profile-badge {
+      display: inline-block;
+      background: rgba(37, 211, 102, 0.16);
+      color: #075e54;
+      border: 1px solid rgba(18, 140, 126, 0.3);
+      border-radius: 6px;
+      padding: 3px 8px;
+      margin: 4px 2px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wa-app-container">
+
+    <!-- الهيدر والتبويبات -->
+    <div class="wa-top-header">
+      <div class="clearfix">
+        <div class="wa-brand-title">
+          <i class="fa-brands fa-whatsapp"></i> واتساب صدفة حلوة
+        </div>
+        <div class="wa-top-actions">
+          <button type="button" class="wa-icon-btn" onclick="switchWaTab('calls')" title="اتصال سريع">
+            <i class="fa-solid fa-phone"></i>
+          </button>
+          <button type="button" class="wa-icon-btn" onclick="switchWaTab('profile')" title="ملفي">
+            <i class="fa-solid fa-user"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="wa-tabs-table">
+        <div class="wa-tab-cell">
+          <button type="button" id="waTabProfile" class="wa-tab-btn" onclick="switchWaTab('profile')">البروفايل</button>
+        </div>
+        <div class="wa-tab-cell">
+          <button type="button" id="waTabCalls" class="wa-tab-btn" onclick="switchWaTab('calls')">المكالمات</button>
+        </div>
+        <div class="wa-tab-cell">
+          <button type="button" id="waTabStatus" class="wa-tab-btn" onclick="switchWaTab('status')">الحالة</button>
+        </div>
+        <div class="wa-tab-cell">
+          <button type="button" id="waTabChats" class="wa-tab-btn active" onclick="switchWaTab('chats')">الدردشات</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. قسم الدردشات (القائمة + نافذة الدردشة المباشرة) -->
+    <div id="waSecChats">
+      <!-- قائمة المحادثات -->
+      <div id="waChatsListView" class="wa-glass-card">
+        <div class="wa-chat-row clearfix" onclick="openChatRoom('علي العراقي', 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=60')">
+          <div class="wa-chat-meta-left">
+            <span class="wa-chat-time">12:15 م</span>
+            <span class="wa-unread-badge">2</span>
+          </div>
+          <div class="wa-avatar-wrap">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=60" alt="علي" class="wa-avatar-img">
+            <span class="wa-online-dot"></span>
+          </div>
+          <div class="wa-chat-info">
+            <div class="wa-chat-name">علي العراقي</div>
+            <div class="wa-chat-preview">هلا بشير، التصميم الجديد كلش مرتب 🔥</div>
+          </div>
+        </div>
+
+        <div class="wa-chat-row clearfix" onclick="openChatRoom('أحمد المصري', 'https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=200&auto=format&fit=crop&q=60')">
+          <div class="wa-chat-meta-left">
+            <span class="wa-chat-time">11:40 ص</span>
+          </div>
+          <div class="wa-avatar-wrap">
+            <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=200&auto=format&fit=crop&q=60" alt="أحمد" class="wa-avatar-img">
+          </div>
+          <div class="wa-chat-info">
+            <div class="wa-chat-name">أحمد المصري</div>
+            <div class="wa-chat-preview"><span class="wa-ticks-read">✓✓</span> تمام حبي نكملها اليوم</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- نافذة الدردشة المباشرة -->
+      <div id="waChatRoomView" class="wa-glass-card wa-hidden">
+        <div class="wa-room-header clearfix">
+          <div class="wa-top-actions">
+            <button type="button" class="wa-icon-btn" onclick="openCallFromChat(false)" title="اتصال صوتي">
+              <i class="fa-solid fa-phone"></i>
+            </button>
+            <button type="button" class="wa-icon-btn" onclick="openCallFromChat(true)" title="اتصال فيديو">
+              <i class="fa-solid fa-video"></i>
+            </button>
+            <button type="button" class="wa-icon-btn" onclick="backToChatsList()" title="رجوع">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+          </div>
+          <div class="wa-avatar-wrap" style="width:40px; height:40px;">
+            <img id="waActivePeerAvatar" src="" alt="صورة" class="wa-avatar-img">
+            <span class="wa-online-dot"></span>
+          </div>
+          <div class="wa-chat-info">
+            <div id="waActivePeerName" style="font-size:14px; font-weight:900; color:#ffffff;">علي العراقي</div>
+            <div style="font-size:11px; color:#dcf8c6; font-weight:700;">متصل الآن</div>
+          </div>
+        </div>
+
+        <div id="waMessagesStage" class="wa-messages-stage"></div>
+
+        <div class="wa-compose-table">
+          <div class="wa-compose-btn-cell">
+            <button type="button" class="wa-btn-3d" style="width:100%; margin:0;" onclick="sendWaMessage()">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+          <div class="wa-compose-input-cell">
+            <input type="text" id="waMsgInput" class="wa-input" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter') sendWaMessage()">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. قسم الحالة (Status) -->
+    <div id="waSecStatus" class="wa-glass-card wa-hidden">
+      <div style="font-size:14px; font-weight:900; color:#075e54; margin:6px;">
+        <i class="fa-solid fa-circle-notch"></i> نشر حالة جديدة
+      </div>
+      <input type="text" id="waStatusInput" class="wa-input" placeholder="اكتب حالتك اليوم..." onkeydown="if(event.key==='Enter') postWaStatus()">
+      <div style="text-align: left;">
+        <button type="button" class="wa-btn-3d" onclick="postWaStatus()">
+          <i class="fa-solid fa-plus"></i> نشر الحالة
+        </button>
+      </div>
+      <div id="waStatusesList"></div>
+    </div>
+
+    <!-- 3. قسم المكالمات المباشرة (WebRTC) -->
+    <div id="waSecCalls" class="wa-glass-card wa-hidden">
+      <div id="waCallStatus" class="wa-call-banner">
+        <i class="fa-solid fa-phone-volume"></i> جاهز لبدء مكالمة مباشرة
+      </div>
+      <div class="wa-video-table">
+        <div class="wa-video-cell">
+          <video id="waRemoteVideo" class="wa-video-frame" autoplay playsinline></video>
+        </div>
+        <div class="wa-video-cell">
+          <video id="waLocalVideo" class="wa-video-frame" autoplay playsinline muted></video>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 6px;">
+        <button type="button" class="wa-btn-3d" onclick="startWaCall(false)">
+          <i class="fa-solid fa-phone"></i> صوتي
+        </button>
+        <button type="button" class="wa-btn-3d wa-btn-dark" onclick="startWaCall(true)">
+          <i class="fa-solid fa-video"></i> فيديو
+        </button>
+        <button type="button" class="wa-btn-3d wa-btn-danger" onclick="endWaCall()">
+          <i class="fa-solid fa-phone-slash"></i> إنهاء
+        </button>
+      </div>
+    </div>
+
+    <!-- 4. قسم البروفايل -->
+    <div id="waSecProfile" class="wa-glass-card wa-hidden">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&auto=format&fit=crop&q=60" alt="غلاف" class="wa-profile-cover">
+      <div class="clearfix">
+        <div class="wa-profile-avatar-box">
+          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=60" alt="صورة" class="wa-avatar-img">
+        </div>
+        <div class="wa-chat-info" style="padding-top: 8px;">
+          <div id="waProfNameDisplay" style="font-size:16px; font-weight:900; color:#075e54;">بشير</div>
+          <div>
+            <span class="wa-profile-badge">العراق 🇮🇶</span>
+            <span class="wa-profile-badge"><i class="fa-solid fa-circle" style="color:#25d366; font-size:8px;"></i> متصل الآن</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="waProfBioDisplay" class="wa-status-text" style="margin: 8px 6px;">
+        أنا رجل أعيش يومي لا أفكر بالغد
+      </div>
+
+      <input type="text" id="waProfNameInput" class="wa-input" placeholder="تعديل الاسم المستعار">
+      <input type="text" id="waProfBioInput" class="wa-input" placeholder="تعديل النبذة (الإخبار)">
+      <div style="text-align: left;">
+        <button type="button" class="wa-btn-3d" onclick="saveWaProfile()">
+          <i class="fa-solid fa-check"></i> حفظ البروفايل
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const waTabs = ["chats", "status", "calls", "profile"];
+    let localStream = null;
+    let peerConn = null;
+
+    const waMessages = [
+      { mine: false, text: "هلا بشير، شلونك؟", time: "12:10 م" },
+      { mine: true, text: "هلا بيك حبي، الحمد لله تمام", time: "12:11 م" },
+      { mine: false, text: "التصميم الجديد بستايل الواتساب كلش مرتب 🔥", time: "12:15 م" }
+    ];
+
+    const waStatuses = [
+      { name: "بشير", avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=60", text: "نطوّر موقع صدفة حلوة بستايل واتساب 3D ✨", time: "منذ 5 دقائق" },
+      { name: "علي العراقي", avatar: "https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=200&auto=format&fit=crop&q=60", text: "مساء الخير على الجميع 🌹", time: "منذ ساعة" }
+    ];
+
+    function escapeWaHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function nowClock() {
+      const d = new Date();
+      return d.getHours().toString().padStart(2, "0") + ":" + d.getMinutes().toString().padStart(2, "0");
+    }
+
+    function switchWaTab(tabName) {
+      waTabs.forEach((t) => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById("waSec" + cap).classList.toggle("wa-hidden", t !== tabName);
+        document.getElementById("waTab" + cap).classList.toggle("active", t === tabName);
+      });
+    }
+
+    /* ===== الدردشة ===== */
+    function openChatRoom(name, avatar) {
+      document.getElementById("waActivePeerName").innerText = name;
+      document.getElementById("waActivePeerAvatar").src = avatar;
+      document.getElementById("waChatsListView").classList.add("wa-hidden");
+      document.getElementById("waChatRoomView").classList.remove("wa-hidden");
+      renderWaMessages();
+    }
+
+    function backToChatsList() {
+      document.getElementById("waChatRoomView").classList.add("wa-hidden");
+      document.getElementById("waChatsListView").classList.remove("wa-hidden");
+    }
+
+    function renderWaMessages() {
+      const stage = document.getElementById("waMessagesStage");
+      stage.innerHTML = waMessages.map((m) => `
+        <div class="wa-msg-row clearfix">
+          <div class="${m.mine ? "wa-msg-out" : "wa-msg-in"}">
+            <div>${escapeWaHtml(m.text)}</div>
+            <div class="wa-msg-meta">${m.time} ${m.mine ? '<span class="wa-ticks-read">✓✓</span>' : ""}</div>
+          </div>
+        </div>
+      `).join("");
+      stage.scrollTop = stage.scrollHeight;
+    }
+
+    function sendWaMessage() {
+      const inp = document.getElementById("waMsgInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      waMessages.push({ mine: true, text: text, time: nowClock() });
+      inp.value = "";
+      renderWaMessages();
+    }
+
+    function openCallFromChat(withVideo) {
+      switchWaTab("calls");
+      startWaCall(withVideo);
+    }
+
+    /* ===== الحالة ===== */
+    function renderWaStatuses() {
+      const box = document.getElementById("waStatusesList");
+      box.innerHTML = waStatuses.map((s) => `
+        <div class="wa-status-card clearfix">
+          <div class="wa-chat-meta-left">
+            <span class="wa-chat-time">${escapeWaHtml(s.time)}</span>
+          </div>
+          <div class="wa-avatar-wrap wa-status-ring" style="width:42px; height:42px;">
+            <img src="${s.avatar}" alt="صورة" class="wa-avatar-img">
+          </div>
+          <div class="wa-chat-info">
+            <div class="wa-chat-name">${escapeWaHtml(s.name)}</div>
+          </div>
+          <div class="clearfix"></div>
+          <div class="wa-status-text">${escapeWaHtml(s.text)}</div>
+        </div>
+      `).join("");
+    }
+
+    function postWaStatus() {
+      const inp = document.getElementById("waStatusInput");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      waStatuses.unshift({
+        name: document.getElementById("waProfNameDisplay").innerText || "بشير",
+        avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=60",
+        text: txt,
+        time: "الآن"
+      });
+      inp.value = "";
+      renderWaStatuses();
+    }
+
+    /* ===== الاتصال المباشر WebRTC ===== */
+    async function startWaCall(withVideo) {
+      const statusEl = document.getElementById("waCallStatus");
+      try {
+        endWaCall(true);
+        localStream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
+          video: withVideo ? { facingMode: "user" } : false
+        });
+        document.getElementById("waLocalVideo").srcObject = localStream;
+
+        peerConn = new RTCPeerConnection({
+          iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
+        });
+        localStream.getTracks().forEach((tr) => peerConn.addTrack(tr, localStream));
+        peerConn.ontrack = (ev) => {
+          if (ev.streams && ev.streams[0]) {
+            document.getElementById("waRemoteVideo").srcObject = ev.streams[0];
+          }
+        };
+
+        const offer = await peerConn.createOffer();
+        await peerConn.setLocalDescription(offer);
+        statusEl.innerHTML = withVideo
+          ? '<i class="fa-solid fa-video"></i> جاري الاتصال بالفيديو (جاهز للربط عبر Firebase)...'
+          : '<i class="fa-solid fa-phone"></i> جاري الاتصال الصوتي (جاهز للربط عبر Firebase)...';
+      } catch (err) {
+        statusEl.innerText = "تعذر تشغيل المايكروفون/الكاميرا: " + (err.message || "يرجى السماح بالصلاحية");
+      }
+    }
+
+    function endWaCall(silent) {
+      if (localStream) {
+        localStream.getTracks().forEach((t) => t.stop());
+        localStream = null;
+      }
+      if (peerConn) {
+        peerConn.close();
+        peerConn = null;
+      }
+      document.getElementById("waLocalVideo").srcObject = null;
+      document.getElementById("waRemoteVideo").srcObject = null;
+      if (!silent) {
+        document.getElementById("waCallStatus").innerHTML = '<i class="fa-solid fa-phone-slash"></i> تم إنهاء المكالمة';
+      }
+    }
+
+    /* ===== البروفايل ===== */
+    function saveWaProfile() {
+      const n = document.getElementById("waProfNameInput").value.trim();
+      const b = document.getElementById("waProfBioInput").value.trim();
+      if (n) document.getElementById("waProfNameDisplay").innerText = n;
+      if (b) document.getElementById("waProfBioDisplay").innerText = b;
+      document.getElementById("waProfNameInput").value = "";
+      document.getElementById("waProfBioInput").value = "";
+    }
+
+    renderWaMessages();
+    renderWaStatuses();
+  </script>
+</body>
+</html>
