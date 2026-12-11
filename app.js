@@ -4,7 +4,6 @@ import {
   authApi,
   dbApi,
   DEFAULT_AVATAR,
-  DEFAULT_COVER,
   getCountryFlag,
   detectAutoCountry,
   uploadToImgBB,
@@ -17,6 +16,9 @@ let currentUser = null;
 let myProfile = null;
 let allUsersMap = {};
 let onlineMap = {};
+let allStatusesList = [];
+let viewedProfileUid = null;
+
 let activePeerUid = null;
 let activeChatRef = null;
 
@@ -25,6 +27,9 @@ let localStream = null;
 let peerConn = null;
 let activeCallPath = null;
 let pendingIncomingCall = null;
+let iceQueue = [];
+let activeCallAnswerRef = null;
+let activePeerCandRef = null;
 
 /* ===== التنقل بين التبويبات ===== */
 function switchTab(tabName) {
@@ -37,10 +42,23 @@ function switchTab(tabName) {
 }
 
 document.querySelectorAll(".wa-tab-btn").forEach((btn) => {
-  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  btn.addEventListener("click", () => {
+    if (btn.dataset.tab === "profile" && currentUser) {
+      openUserProfile(currentUser.uid);
+    } else {
+      switchTab(btn.dataset.tab);
+    }
+  });
 });
 
-document.getElementById("quickProfileBtn").onclick = () => switchTab("profile");
+document.getElementById("quickProfileBtn").onclick = () => {
+  if (currentUser) openUserProfile(currentUser.uid);
+};
+
+document.getElementById("backToMyProfBtn").onclick = () => {
+  if (currentUser) openUserProfile(currentUser.uid);
+};
+
 document.getElementById("logoutBtn").onclick = async () => {
   if (currentUser) await dbApi.remove(dbApi.ref(db, `online/${currentUser.uid}`));
   await authApi.signOut(auth);
@@ -54,73 +72,116 @@ authApi.onAuthStateChanged(auth, async (user) => {
     return;
   }
   currentUser = user;
+  viewedProfileUid = user.uid;
 
-  const userRef = dbApi.ref(db, `users/${user.uid}`);
-  const snap = await dbApi.get(userRef);
-  if (!snap.exists()) {
-    const city = await detectAutoCountry();
-    await dbApi.set(userRef, {
-      uid: user.uid,
-      name: user.displayName || "مشترك جديد",
-      email: user.email || "",
-      avatar: user.photoURL || DEFAULT_AVATAR,
-      coverUrl: DEFAULT_COVER,
-      bio: "أهلاً بكم في واتساب صدفة حلوة",
-      city,
-      createdAt: Date.now()
-    });
+  try {
+    const userRef = dbApi.ref(db, `users/${user.uid}`);
+    const snap = await dbApi.get(userRef);
+    if (!snap.exists()) {
+      const city = await detectAutoCountry();
+      await dbApi.set(userRef, {
+        uid: user.uid,
+        name: user.displayName || "مشترك جديد",
+        email: user.email || "",
+        avatar: user.photoURL || DEFAULT_AVATAR,
+        bio: "أهلاً بكم في واتساب صدفة حلوة",
+        city,
+        createdAt: Date.now()
+      });
+    }
+
+    const myOnlineRef = dbApi.ref(db, `online/${user.uid}`);
+    await dbApi.set(myOnlineRef, true);
+    dbApi.onDisconnect(myOnlineRef).remove();
+
+    listenToUsersAndOnline();
+    listenToStatuses();
+    listenToIncomingCalls();
+  } catch (err) {
+    document.getElementById("usersListContainer").innerHTML =
+      `<div class="wa-info-banner" style="color:#c0392b;">خطأ في الاتصال: ${err.message}</div>`;
   }
-
-  const myOnlineRef = dbApi.ref(db, `online/${user.uid}`);
-  await dbApi.set(myOnlineRef, true);
-  dbApi.onDisconnect(myOnlineRef).remove();
-
-  listenToMyProfile();
-  listenToUsersAndOnline();
-  listenToStatuses();
-  listenToIncomingCalls();
 });
 
-/* ===== البروفايل ===== */
-function listenToMyProfile() {
-  dbApi.onValue(dbApi.ref(db, `users/${currentUser.uid}`), async (snap) => {
-    if (!snap.exists()) return;
-    myProfile = snap.val();
-    let city = myProfile.city || "";
-    if (!city) {
-      city = await detectAutoCountry();
-      await dbApi.update(dbApi.ref(db, `users/${currentUser.uid}`), { city });
-    }
-    document.getElementById("profNameDisplay").innerText = myProfile.name || "مشترك";
-    document.getElementById("profBioDisplay").innerText = myProfile.bio || "أهلاً بكم في واتساب صدفة حلوة";
-    document.getElementById("profCountryBadge").innerText = `${city} ${getCountryFlag(city)}`;
-    document.getElementById("profAvatarImg").src = myProfile.avatar || DEFAULT_AVATAR;
-    document.getElementById("profCoverImg").src = myProfile.coverUrl || DEFAULT_COVER;
-  });
+/* ===== البروفايل (يعرض ملفك أو ملف أي مستخدم) ===== */
+function openUserProfile(uid) {
+  viewedProfileUid = uid;
+  switchTab("profile");
+  renderViewedProfile();
+}
+
+function renderViewedProfile() {
+  if (!currentUser || !viewedProfileUid) return;
+  const isMe = viewedProfileUid === currentUser.uid;
+  const u = allUsersMap[viewedProfileUid] || (isMe ? myProfile : null) || {};
+  const isOnline = isMe || !!onlineMap[viewedProfileUid];
+  const city = u.city || "العراق";
+
+  document.getElementById("profAvatarImg").src = u.avatar || DEFAULT_AVATAR;
+  document.getElementById("profAvatarImg").onclick = () => {
+    if (u.avatar) window.open(u.avatar, "_blank");
+  };
+  document.getElementById("profNameDisplay").innerText = u.name || "مشترك";
+  document.getElementById("profCountryBadge").innerText = `${city} ${getCountryFlag(city)}`;
+  document.getElementById("profOnlineBadge").innerHTML = isOnline
+    ? `<i class="fa-solid fa-circle" style="color:#25d366; font-size:8px;"></i> متصل الآن`
+    : `<i class="fa-solid fa-circle" style="color:#94a3b8; font-size:8px;"></i> غير متصل`;
+  document.getElementById("profBioDisplay").innerText = u.bio || "أهلاً بكم في واتساب صدفة حلوة";
+
+  document.getElementById("changeAvatarBtn").classList.toggle("hidden", !isMe);
+  document.getElementById("myProfileEditCard").classList.toggle("hidden", !isMe);
+  document.getElementById("otherUserActions").classList.toggle("hidden", isMe);
+  document.getElementById("backToMyProfBtn").classList.toggle("hidden", isMe);
+
+  if (!isMe) {
+    document.getElementById("profChatBtn").onclick = () => {
+      switchTab("chats");
+      openChatRoom(viewedProfileUid);
+    };
+    document.getElementById("profVoiceBtn").onclick = () => {
+      activePeerUid = viewedProfileUid;
+      startCall(false);
+    };
+    document.getElementById("profVideoBtn").onclick = () => {
+      activePeerUid = viewedProfileUid;
+      startCall(true);
+    };
+  }
+
+  /* عرض حالات هذا المستخدم داخل بروفايله */
+  const userStatuses = allStatusesList.filter((s) => s.uid === viewedProfileUid);
+  const box = document.getElementById("profUserStatuses");
+  if (!userStatuses.length) {
+    box.innerHTML = `<div style="font-size:13px; color:#667781; text-align:center;">لا توجد حالات منشورة حالياً</div>`;
+  } else {
+    box.innerHTML = userStatuses.map((s) => `
+      <div class="wa-status-card" style="padding:10px;">
+        <div style="font-size:11px; color:#667781; margin-bottom:4px;">${formatClock(s.timestamp)}</div>
+        ${s.text ? `<div class="wa-status-text">${escapeHtml(s.text)}</div>` : ""}
+        ${s.imageUrl ? `<img src="${escapeHtml(s.imageUrl)}" class="wa-status-img" onclick="window.open('${escapeHtml(s.imageUrl)}','_blank')">` : ""}
+      </div>
+    `).join("");
+  }
 }
 
 document.getElementById("changeAvatarBtn").onclick = () => document.getElementById("profAvatarFile").click();
-document.getElementById("changeCoverBtn").onclick = () => document.getElementById("profCoverFile").click();
 
-async function handleProfileUpload(type, fileInput) {
-  const file = fileInput.files[0];
+document.getElementById("profAvatarFile").onchange = async (e) => {
+  const file = e.target.files[0];
   if (!file) return;
   const msgEl = document.getElementById("profMsg");
-  msgEl.innerText = "جاري رفع الصورة إلى ImgBB...";
+  msgEl.innerText = "جاري رفع الصورة الشخصية...";
   msgEl.classList.remove("hidden");
   try {
     const url = await uploadToImgBB(file);
-    await dbApi.update(dbApi.ref(db, `users/${currentUser.uid}`), type === "avatar" ? { avatar: url } : { coverUrl: url });
-    msgEl.innerText = "تم تحديث الصورة بنجاح!";
-  } catch (e) {
-    msgEl.innerText = "فشل الرفع: " + e.message;
+    await dbApi.update(dbApi.ref(db, `users/${currentUser.uid}`), { avatar: url });
+    msgEl.innerText = "تم تحديث الصورة الشخصية بنجاح!";
+  } catch (err) {
+    msgEl.innerText = "فشل الرفع: " + err.message;
   } finally {
-    fileInput.value = "";
+    e.target.value = "";
   }
-}
-
-document.getElementById("profAvatarFile").onchange = (e) => handleProfileUpload("avatar", e.target);
-document.getElementById("profCoverFile").onchange = (e) => handleProfileUpload("cover", e.target);
+};
 
 document.getElementById("saveProfBtn").onclick = async () => {
   const name = document.getElementById("profNameInput").value.trim();
@@ -140,14 +201,22 @@ document.getElementById("saveProfBtn").onclick = async () => {
 
 /* ===== قائمة المشتركين والدردشة ===== */
 function listenToUsersAndOnline() {
-  dbApi.onValue(dbApi.ref(db, "users"), (snap) => {
+  dbApi.onValue(dbApi.ref(db, "users"), async (snap) => {
     allUsersMap = snap.val() || {};
+    myProfile = allUsersMap[currentUser.uid] || myProfile;
+    if (myProfile && !myProfile.city) {
+      const city = await detectAutoCountry();
+      await dbApi.update(dbApi.ref(db, `users/${currentUser.uid}`), { city });
+    }
     renderUsersList();
+    renderViewedProfile();
   });
+
   dbApi.onValue(dbApi.ref(db, "online"), (snap) => {
     onlineMap = snap.val() || {};
     renderUsersList();
     if (activePeerUid) updatePeerHeader();
+    renderViewedProfile();
   });
 }
 
@@ -163,12 +232,12 @@ function renderUsersList() {
     const u = allUsersMap[uid];
     const isOnline = !!onlineMap[uid];
     return `
-      <div class="wa-chat-item" data-uid="${uid}">
-        <div class="wa-avatar-wrap">
+      <div class="wa-chat-item">
+        <div class="wa-avatar-wrap" data-prof="${uid}" title="عرض البروفايل">
           <img src="${escapeHtml(u.avatar || DEFAULT_AVATAR)}" onerror="this.src='${DEFAULT_AVATAR}'" class="wa-avatar">
           ${isOnline ? '<span class="wa-online-dot"></span>' : ""}
         </div>
-        <div class="wa-chat-body">
+        <div class="wa-chat-body" data-chat="${uid}">
           <div class="wa-chat-top">
             <span class="wa-chat-name">${escapeHtml(u.name || "مشترك")}</span>
             <span class="wa-chat-status-lbl ${isOnline ? "online" : ""}">${isOnline ? "متصل الآن" : "غير متصل"}</span>
@@ -179,8 +248,11 @@ function renderUsersList() {
     `;
   }).join("");
 
-  box.querySelectorAll(".wa-chat-item").forEach((el) => {
-    el.onclick = () => openChatRoom(el.dataset.uid);
+  box.querySelectorAll("[data-prof]").forEach((el) => {
+    el.onclick = () => openUserProfile(el.dataset.prof);
+  });
+  box.querySelectorAll("[data-chat]").forEach((el) => {
+    el.onclick = () => openChatRoom(el.dataset.chat);
   });
 }
 
@@ -196,6 +268,9 @@ function openChatRoom(peerUid) {
   document.getElementById("peerName").innerText = peer.name || "مشترك";
   document.getElementById("peerAvatar").src = peer.avatar || DEFAULT_AVATAR;
   updatePeerHeader();
+
+  document.getElementById("peerProfileTrigger").onclick = () => openUserProfile(peerUid);
+  document.getElementById("peerInfoTrigger").onclick = () => openUserProfile(peerUid);
 
   document.getElementById("chatsListView").classList.add("hidden");
   document.getElementById("chatRoomView").classList.remove("hidden");
@@ -330,45 +405,83 @@ document.getElementById("postStatusBtn").onclick = async () => {
 function listenToStatuses() {
   dbApi.onValue(dbApi.ref(db, "statuses"), (snap) => {
     const box = document.getElementById("statusesList");
-    const list = [];
-    if (snap.exists()) snap.forEach((c) => list.push({ id: c.key, ...c.val() }));
-    list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-    if (!list.length) {
+    allStatusesList = [];
+    if (snap.exists()) snap.forEach((c) => allStatusesList.push({ id: c.key, ...c.val() }));
+    allStatusesList.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+    renderViewedProfile();
+
+    if (!allStatusesList.length) {
       box.innerHTML = `<div class="wa-info-banner">لا توجد حالات منشورة حالياً</div>`;
       return;
     }
-    box.innerHTML = list.map((s) => `
+
+    box.innerHTML = allStatusesList.map((s) => `
       <div class="wa-status-card">
         <div class="wa-status-head">
-          <div class="wa-avatar-wrap wa-status-ring" style="width: 44px; height: 44px;">
-            <img src="${escapeHtml(s.avatar || DEFAULT_AVATAR)}" onerror="this.src='${DEFAULT_AVATAR}'" class="wa-avatar">
+          <div class="wa-status-user-click" data-status-prof="${s.uid}">
+            <div class="wa-avatar-wrap wa-status-ring" style="width: 44px; height: 44px;">
+              <img src="${escapeHtml(s.avatar || DEFAULT_AVATAR)}" onerror="this.src='${DEFAULT_AVATAR}'" class="wa-avatar">
+            </div>
+            <div>
+              <div style="font-weight: 700; font-size: 14px;">${escapeHtml(s.name)}</div>
+              <div style="font-size: 11px; color: #667781;">${formatClock(s.timestamp)}</div>
+            </div>
           </div>
-          <div style="flex: 1;">
-            <div style="font-weight: 700; font-size: 14px;">${escapeHtml(s.name)}</div>
-            <div style="font-size: 11px; color: #667781;">${formatClock(s.timestamp)}</div>
-          </div>
+          ${s.uid !== currentUser.uid ? `
+            <button type="button" class="wa-btn soft" style="padding: 6px 10px; font-size: 12px;" data-status-chat="${s.uid}">
+              <i class="fa-solid fa-comment-dots"></i> مراسلة
+            </button>
+          ` : ""}
         </div>
         ${s.text ? `<div class="wa-status-text">${escapeHtml(s.text)}</div>` : ""}
         ${s.imageUrl ? `<img src="${escapeHtml(s.imageUrl)}" class="wa-status-img" onclick="window.open('${escapeHtml(s.imageUrl)}','_blank')">` : ""}
       </div>
     `).join("");
+
+    box.querySelectorAll("[data-status-prof]").forEach((el) => {
+      el.onclick = () => openUserProfile(el.dataset.statusProf);
+    });
+    box.querySelectorAll("[data-status-chat]").forEach((el) => {
+      el.onclick = () => {
+        switchTab("chats");
+        openChatRoom(el.dataset.statusChat);
+      };
+    });
   });
 }
 
-/* ===== المكالمات المباشرة (WebRTC) ===== */
+/* ===== المكالمات المباشرة (مع إصلاح الصوت و ICE Queue) ===== */
+async function flushIceQueue() {
+  if (!peerConn || !peerConn.remoteDescription) return;
+  while (iceQueue.length) {
+    const c = iceQueue.shift();
+    try {
+      await peerConn.addIceCandidate(new RTCIceCandidate(c));
+    } catch (e) {}
+  }
+}
+
 function setupPeerConnection(callPath, isCaller) {
+  iceQueue = [];
   peerConn = new RTCPeerConnection({
     iceServers: [
       { urls: "stun:stun.l.google.com:19302" },
-      { urls: "stun:stun1.l.google.com:19302" }
+      { urls: "stun:stun1.l.google.com:19302" },
+      { urls: "stun:stun2.l.google.com:19302" }
     ]
   });
 
   localStream.getTracks().forEach((tr) => peerConn.addTrack(tr, localStream));
+
   peerConn.ontrack = (ev) => {
-    if (ev.streams && ev.streams[0]) {
-      document.getElementById("remoteVideo").srcObject = ev.streams[0];
-    }
+    const stream = ev.streams && ev.streams[0];
+    if (!stream) return;
+    const remoteVid = document.getElementById("remoteVideo");
+    const remoteAud = document.getElementById("remoteAudio");
+    remoteVid.srcObject = stream;
+    remoteAud.srcObject = stream;
+    remoteAud.play().catch(() => {});
   };
 
   const myNode = isCaller ? "callerCandidates" : "calleeCandidates";
@@ -378,10 +491,16 @@ function setupPeerConnection(callPath, isCaller) {
     if (ev.candidate) dbApi.push(dbApi.ref(db, `${callPath}/${myNode}`), ev.candidate.toJSON());
   };
 
-  dbApi.onChildAdded(dbApi.ref(db, `${callPath}/${peerNode}`), (snap) => {
+  activePeerCandRef = dbApi.ref(db, `${callPath}/${peerNode}`);
+  dbApi.onChildAdded(activePeerCandRef, async (snap) => {
     const c = snap.val();
-    if (c && peerConn && peerConn.remoteDescription) {
-      peerConn.addIceCandidate(new RTCIceCandidate(c)).catch(() => {});
+    if (!c || !peerConn) return;
+    if (peerConn.remoteDescription) {
+      try {
+        await peerConn.addIceCandidate(new RTCIceCandidate(c));
+      } catch (e) {}
+    } else {
+      iceQueue.push(c);
     }
   });
 }
@@ -393,7 +512,7 @@ async function startCall(withVideo) {
   try {
     await endCall(true);
     localStream = await navigator.mediaDevices.getUserMedia({
-      audio: true,
+      audio: { echoCancellation: true, noiseSuppression: true },
       video: withVideo ? { facingMode: "user" } : false
     });
     document.getElementById("localVideo").srcObject = localStream;
@@ -415,10 +534,12 @@ async function startCall(withVideo) {
 
     statusEl.innerText = "جاري الرنين بانتظار رد الطرف الآخر...";
 
-    dbApi.onValue(dbApi.ref(db, `${activeCallPath}/answer`), async (snap) => {
+    activeCallAnswerRef = dbApi.ref(db, `${activeCallPath}/answer`);
+    dbApi.onValue(activeCallAnswerRef, async (snap) => {
       const ans = snap.val();
       if (ans && peerConn && !peerConn.remoteDescription) {
         await peerConn.setRemoteDescription(new RTCSessionDescription(ans));
+        await flushIceQueue();
         statusEl.innerText = "تم الاتصال بنجاح ✓";
       }
     });
@@ -452,7 +573,7 @@ document.getElementById("acceptCallBtn").onclick = async () => {
   const statusEl = document.getElementById("callStatusText");
   try {
     localStream = await navigator.mediaDevices.getUserMedia({
-      audio: true,
+      audio: { echoCancellation: true, noiseSuppression: true },
       video: pendingIncomingCall.video ? { facingMode: "user" } : false
     });
     document.getElementById("localVideo").srcObject = localStream;
@@ -461,6 +582,8 @@ document.getElementById("acceptCallBtn").onclick = async () => {
     setupPeerConnection(activeCallPath, false);
 
     await peerConn.setRemoteDescription(new RTCSessionDescription(pendingIncomingCall.offer));
+    await flushIceQueue();
+
     const answer = await peerConn.createAnswer();
     await peerConn.setLocalDescription(answer);
 
@@ -481,6 +604,14 @@ document.getElementById("rejectCallBtn").onclick = async () => {
 };
 
 async function endCall(silent) {
+  if (activeCallAnswerRef) {
+    dbApi.off(activeCallAnswerRef);
+    activeCallAnswerRef = null;
+  }
+  if (activePeerCandRef) {
+    dbApi.off(activePeerCandRef);
+    activePeerCandRef = null;
+  }
   if (localStream) {
     localStream.getTracks().forEach((t) => t.stop());
     localStream = null;
@@ -493,8 +624,10 @@ async function endCall(silent) {
     await dbApi.remove(dbApi.ref(db, activeCallPath));
     activeCallPath = null;
   }
+  iceQueue = [];
   document.getElementById("localVideo").srcObject = null;
   document.getElementById("remoteVideo").srcObject = null;
+  document.getElementById("remoteAudio").srcObject = null;
   if (!silent) {
     document.getElementById("callStatusText").innerText = "تم إنهاء المكالمة";
   }
