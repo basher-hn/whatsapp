@@ -5,12 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>واتساب صدفة حلوة</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
-  <!-- عنصر صوت مخصص لضمان خروج الصوت في المكالمات على الموبايل -->
   <audio id="remoteAudio" autoplay playsinline></audio>
+
+  <!-- إشعار الرسائل والمكالمات الفائتة -->
+  <div id="waToast" class="wa-toast hidden">
+    <i id="waToastIcon" class="fa-solid fa-bell" style="font-size: 18px;"></i>
+    <div class="wa-toast-body">
+      <div id="waToastTitle" class="wa-toast-title">تنبيه جديد</div>
+      <div id="waToastText" class="wa-toast-text"></div>
+    </div>
+  </div>
 
   <!-- نافذة مكالمة واردة -->
   <div id="incomingCallBox" class="wa-incoming-modal hidden">
@@ -41,9 +49,13 @@
       </div>
 
       <nav class="wa-tabs">
-        <button type="button" class="wa-tab-btn active" data-tab="chats">الدردشات</button>
+        <button type="button" class="wa-tab-btn active" data-tab="chats">
+          الدردشات <span id="chatsBadge" class="wa-badge-count hidden">0</span>
+        </button>
         <button type="button" class="wa-tab-btn" data-tab="status">الحالة</button>
-        <button type="button" class="wa-tab-btn" data-tab="calls">المكالمات</button>
+        <button type="button" class="wa-tab-btn" data-tab="calls">
+          المكالمات <span id="callsBadge" class="wa-badge-count red hidden">0</span>
+        </button>
         <button type="button" class="wa-tab-btn" data-tab="profile">البروفايل</button>
       </nav>
     </header>
@@ -127,9 +139,16 @@
             </button>
           </div>
         </div>
+
+        <div style="font-size: 13.5px; font-weight: 800; color: #075e54; margin-top: 4px;">
+          <i class="fa-solid fa-phone-missed" style="color: #ef4444;"></i> سجل المكالمات الفائتة
+        </div>
+        <div id="missedCallsList" style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="wa-info-banner" style="margin: 0;">لا توجد مكالمات فائتة</div>
+        </div>
       </section>
 
-      <!-- 4. قسم البروفايل (ستايل واتساب الأصلي — يعمل لملفك ولملف أي مشترك) -->
+      <!-- 4. قسم البروفايل -->
       <section id="tab-profile" class="wa-prof-page hidden">
         <div class="wa-prof-hero">
           <div class="wa-prof-avatar-lg-wrap">
@@ -149,7 +168,6 @@
             </span>
           </div>
 
-          <!-- أزرار تظهر عند زيارة بروفايل مستخدم آخر -->
           <div id="otherUserActions" class="wa-prof-actions-grid hidden">
             <button type="button" id="profChatBtn" class="wa-prof-action-tile">
               <i class="fa-solid fa-comment-dots"></i>
@@ -170,13 +188,11 @@
           </button>
         </div>
 
-        <!-- الإخبار (النبذة) -->
         <div class="wa-prof-card">
           <div class="wa-prof-label">الإخبار</div>
           <div id="profBioDisplay" class="wa-prof-value">أهلاً بكم في واتساب صدفة حلوة</div>
         </div>
 
-        <!-- نموذج التعديل (يظهر لصاحب الحساب فقط) -->
         <div id="myProfileEditCard" class="wa-prof-card" style="display: flex; flex-direction: column; gap: 10px;">
           <div class="wa-prof-label">تعديل بيانات حسابي</div>
           <input type="text" id="profNameInput" class="wa-input" placeholder="تعديل الاسم المستعار">
@@ -187,7 +203,6 @@
           </button>
         </div>
 
-        <!-- حالات هذا المشترك -->
         <div class="wa-prof-card">
           <div class="wa-prof-label" style="margin-bottom: 10px;">الحالات المنشورة</div>
           <div id="profUserStatuses" style="display: flex; flex-direction: column; gap: 10px;"></div>
@@ -196,6 +211,6 @@
     </main>
   </div>
 
-  <script type="module" src="app.js?v=3"></script>
+  <script type="module" src="app.js?v=4"></script>
 </body>
 </html>
