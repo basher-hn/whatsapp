@@ -1,1384 +1,173 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>واتساب صدفة حلوة</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      background: linear-gradient(135deg, #dce8e4 0%, #e9f2ef 100%);
-      color: #111b21;
-    }
-
-    .clearfix::after {
-      content: "";
-      display: table;
-      clear: both;
-    }
-
-    .wa-hidden {
-      display: none !important;
-    }
-
-    .wa-app-container {
-      max-width: 520px;
-      margin: 6px auto;
-      padding: 8px;
-    }
-
-    .wa-glass-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.93), rgba(236, 245, 242, 0.89));
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      box-shadow: 6px 6px 14px rgba(7, 94, 84, 0.14), -5px -5px 12px rgba(255, 255, 255, 0.9);
-      text-align: right;
-    }
-
-    /* ===== شاشة الدخول ===== */
-    .wa-auth-header {
-      background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
-      color: #ffffff;
-      border-radius: 6px;
-      padding: 14px 8px;
-      margin: 6px;
-      text-align: center;
-      box-shadow: 0 5px 14px rgba(7, 94, 84, 0.3);
-    }
-
-    .wa-auth-title {
-      font-size: 18px;
-      font-weight: 900;
-      margin-top: 6px;
-    }
-
-    .wa-status-msg {
-      background: rgba(18, 140, 126, 0.12);
-      color: #075e54;
-      border: 1px solid rgba(18, 140, 126, 0.25);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px 0;
-      font-size: 12px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    /* ===== الهيدر العلوي ===== */
-    .wa-top-header {
-      background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
-      color: #ffffff;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 5px 14px rgba(7, 94, 84, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    }
-
-    .wa-brand-title {
-      float: right;
-      font-size: 16px;
-      font-weight: 900;
-      padding: 4px 6px;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-    }
-
-    .wa-top-actions {
-      float: left;
-    }
-
-    .wa-icon-btn {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 6px;
-      padding: 6px 9px;
-      margin: 2px;
-      font-size: 13px;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
-    }
-
-    /* ===== شريط التبويبات ===== */
-    .wa-tabs-table {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-      margin-top: 8px;
-      background: rgba(0, 0, 0, 0.16);
-      border-radius: 6px;
-      padding: 3px;
-    }
-
-    .wa-tab-cell {
-      display: table-cell;
-      padding: 2px;
-      text-align: center;
-    }
-
-    .wa-tab-btn {
-      display: block;
-      width: 100%;
-      padding: 8px 4px;
-      border: none;
-      border-radius: 6px;
-      background: transparent;
-      color: #d9f3ee;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .wa-tab-btn.active {
-      background: linear-gradient(135deg, #25d366 0%, #1da851 100%);
-      color: #ffffff;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-
-    /* ===== قائمة المحادثات ===== */
-    .wa-chat-row {
-      background: linear-gradient(145deg, #ffffff, #f1f7f5);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-right: 4px solid #128c7e;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      box-shadow: 4px 4px 10px rgba(7, 94, 84, 0.1), -4px -4px 10px #ffffff;
-      cursor: pointer;
-      text-align: right;
-    }
-
-    .wa-avatar-wrap {
-      position: relative;
-      float: right;
-      width: 48px;
-      height: 48px;
-      padding: 2px;
-      margin-left: 10px;
-      border-radius: 6px;
-      background: #ffffff;
-      border: 1px solid #d1e7e2;
-      box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
-    }
-
-    .wa-avatar-img {
-      width: 100%;
-      height: 100%;
-      border-radius: 6px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .wa-online-dot {
-      position: absolute;
-      bottom: -2px;
-      left: -2px;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #25d366;
-      border: 2px solid #ffffff;
-    }
-
-    .wa-chat-meta-left {
-      float: left;
-      text-align: left;
-    }
-
-    .wa-chat-time {
-      font-size: 10px;
-      color: #667781;
-      font-weight: 700;
-      display: block;
-    }
-
-    .wa-chat-info {
-      overflow: hidden;
-      padding-top: 2px;
-    }
-
-    .wa-chat-name {
-      font-size: 13.5px;
-      font-weight: 900;
-      color: #075e54;
-    }
-
-    .wa-chat-preview {
-      font-size: 11.5px;
-      color: #54656f;
-      margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* ===== غرفة الدردشة ===== */
-    .wa-room-header {
-      background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
-      color: #ffffff;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      box-shadow: 0 4px 10px rgba(7, 94, 84, 0.25);
-    }
-
-    .wa-messages-stage {
-      height: 300px;
-      overflow-y: auto;
-      background-color: #efeae2;
-      background-image: radial-gradient(rgba(7, 94, 84, 0.08) 1px, transparent 1px);
-      background-size: 16px 16px;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.12), inset -3px -3px 8px rgba(255, 255, 255, 0.7);
-    }
-
-    .wa-msg-row {
-      margin: 6px 0;
-    }
-
-    .wa-msg-out {
-      display: inline-block;
-      float: right;
-      max-width: 82%;
-      background: linear-gradient(145deg, #dcf8c6 0%, #c8f3b0 100%);
-      color: #111b21;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      text-align: right;
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.5;
-      word-break: break-word;
-      box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-    }
-
-    .wa-msg-in {
-      display: inline-block;
-      float: left;
-      max-width: 82%;
-      background: linear-gradient(145deg, #ffffff 0%, #f5f7f8 100%);
-      color: #111b21;
-      border: 1px solid rgba(226, 232, 240, 0.95);
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      text-align: right;
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.5;
-      word-break: break-word;
-      box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.09), inset 0 1px 0 #ffffff;
-    }
-
-    .wa-msg-img {
-      display: block;
-      max-width: 210px;
-      max-height: 210px;
-      border-radius: 6px;
-      border: 2px solid #ffffff;
-      margin: 4px 0;
-      cursor: pointer;
-    }
-
-    .wa-msg-meta {
-      font-size: 10px;
-      color: #667781;
-      text-align: left;
-      margin-top: 4px;
-      font-weight: 700;
-    }
-
-    .wa-ticks-read {
-      color: #0284c7;
-      font-weight: 900;
-    }
-
-    /* ===== شريط الإدخال ===== */
-    .wa-compose-table {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-    }
-
-    .wa-compose-input-cell {
-      display: table-cell;
-      vertical-align: middle;
-      padding: 2px;
-    }
-
-    .wa-compose-btn-cell {
-      display: table-cell;
-      width: 50px;
-      vertical-align: middle;
-      padding: 2px;
-      text-align: center;
-    }
-
-    .wa-input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 8px;
-      margin: 6px 0;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      background: #ffffff;
-      color: #111b21;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 12.5px;
-      text-align: right;
-      box-shadow: inset 2px 2px 5px rgba(7, 94, 84, 0.12), inset -2px -2px 5px #ffffff;
-    }
-
-    .wa-btn-3d {
-      display: inline-block;
-      padding: 8px 12px;
-      margin: 6px 2px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
-      color: #ffffff;
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 3px 8px rgba(18, 140, 126, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    }
-
-    .wa-btn-dark {
-      background: linear-gradient(135deg, #075e54 0%, #054c44 100%);
-    }
-
-    .wa-btn-danger {
-      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
-    }
-
-    .wa-btn-google {
-      background: linear-gradient(135deg, #ffffff 0%, #eef2f7 100%);
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
-    }
-
-    /* ===== الحالات ===== */
-    .wa-status-card {
-      background: linear-gradient(145deg, #ffffff, #eef6f3);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-right: 4px solid #25d366;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      box-shadow: 4px 4px 10px rgba(7, 94, 84, 0.1), -4px -4px 10px #ffffff;
-      text-align: right;
-    }
-
-    .wa-status-ring {
-      border: 2px solid #25d366;
-    }
-
-    .wa-status-text {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #111b21;
-      margin-top: 6px;
-      line-height: 1.55;
-      background: #f5f9f8;
-      border-radius: 6px;
-      padding: 8px;
-    }
-
-    .wa-status-img {
-      width: 100%;
-      max-height: 220px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 2px solid #ffffff;
-      margin-top: 6px;
-      display: block;
-    }
-
-    /* ===== المكالمات ===== */
-    .wa-call-banner {
-      background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
-      color: #ffffff;
-      border-radius: 6px;
-      padding: 8px;
-      margin: 6px;
-      text-align: center;
-      font-size: 12.5px;
-      font-weight: 800;
-    }
-
-    .wa-video-table {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-    }
-
-    .wa-video-cell {
-      display: table-cell;
-      padding: 4px;
-    }
-
-    .wa-video-frame {
-      width: 100%;
-      height: 160px;
-      background: #0b141a;
-      border-radius: 6px;
-      border: 2px solid #ffffff;
-      object-fit: cover;
-      display: block;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    }
-
-    /* ===== نافذة المكالمة الواردة ===== */
-    .wa-incoming-modal {
-      position: fixed;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      max-width: 480px;
-      margin: 0 auto;
-      z-index: 9999;
-      background: linear-gradient(135deg, #075e54 0%, #0b3d37 100%);
-      color: #ffffff;
-      border: 2px solid #25d366;
-      border-radius: 6px;
-      padding: 12px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-      text-align: center;
-    }
-
-    /* ===== البروفايل ===== */
-    .wa-profile-cover {
-      width: 100%;
-      height: 135px;
-      border-radius: 6px;
-      object-fit: cover;
-      display: block;
-      border: 2px solid #ffffff;
-      background: linear-gradient(135deg, #075e54, #25d366);
-    }
-
-    .wa-profile-avatar-box {
-      float: right;
-      width: 78px;
-      height: 78px;
-      padding: 3px;
-      margin: -34px 8px 6px 10px;
-      border-radius: 6px;
-      background: #ffffff;
-      border: 1px solid #d1e7e2;
-      box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.16);
-    }
-
-    .wa-profile-badge {
-      display: inline-block;
-      background: rgba(37, 211, 102, 0.16);
-      color: #075e54;
-      border: 1px solid rgba(18, 140, 126, 0.3);
-      border-radius: 6px;
-      padding: 3px 8px;
-      margin: 4px 2px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- نافذة مكالمة واردة -->
-  <div id="waIncomingCallBox" class="wa-incoming-modal wa-hidden">
-    <div style="font-size:14px; font-weight:900; margin-bottom:6px;">
-      <i class="fa-solid fa-phone-volume"></i> مكالمة واردة من: <span id="waIncomingCallerName">مشترك</span>
+  <div id="incomingCallBox" class="wa-incoming-modal hidden">
+    <h3 style="font-size: 16px; margin-bottom: 4px;">
+      <i class="fa-solid fa-phone-volume"></i> مكالمة واردة من: <span id="incomingCallerName">مشترك</span>
+    </h3>
+    <p id="incomingCallType" style="font-size: 12.5px; color: #dcf8c6; margin-bottom: 12px;">مكالمة صوتية</p>
+    <div style="display: flex; justify-content: center; gap: 10px;">
+      <button type="button" id="acceptCallBtn" class="wa-btn green"><i class="fa-solid fa-phone"></i> رد</button>
+      <button type="button" id="rejectCallBtn" class="wa-btn danger"><i class="fa-solid fa-phone-slash"></i> رفض</button>
     </div>
-    <div id="waIncomingCallType" style="font-size:11.5px; color:#dcf8c6; margin-bottom:8px;">مكالمة صوتية</div>
-    <button type="button" class="wa-btn-3d" onclick="acceptIncomingCall()">
-      <i class="fa-solid fa-phone"></i> رد
-    </button>
-    <button type="button" class="wa-btn-3d wa-btn-danger" onclick="rejectIncomingCall()">
-      <i class="fa-solid fa-phone-slash"></i> رفض
-    </button>
   </div>
 
-  <div class="wa-app-container">
-
-    <!-- ===== شاشة تسجيل الدخول / إنشاء حساب ===== -->
-    <div id="waAuthView" class="wa-glass-card">
-      <div class="wa-auth-header">
-        <i class="fa-brands fa-whatsapp" style="font-size: 36px;"></i>
-        <div class="wa-auth-title">واتساب صدفة حلوة</div>
-        <div style="font-size:11.5px; color:#dcf8c6; margin-top:4px;">دردشة مباشرة • مكالمات • حالات • بروفايل</div>
-      </div>
-
-      <div style="padding: 6px;">
-        <input type="text" id="authNameInput" class="wa-input" placeholder="الاسم المستعار (عند إنشاء حساب جديد)">
-        <input type="email" id="authEmailInput" class="wa-input" placeholder="البريد الإلكتروني">
-        <input type="password" id="authPassInput" class="wa-input" placeholder="كلمة المرور (6 أحرف فأكثر)">
-
-        <div id="authStatusMsg" class="wa-status-msg wa-hidden"></div>
-
-        <div style="text-align: center; margin-top: 6px;">
-          <button type="button" class="wa-btn-3d" style="width: 46%;" onclick="handleEmailLogin()">
-            <i class="fa-solid fa-right-to-bracket"></i> دخول
-          </button>
-          <button type="button" class="wa-btn-3d wa-btn-dark" style="width: 46%;" onclick="handleEmailRegister()">
-            <i class="fa-solid fa-user-plus"></i> حساب جديد
-          </button>
+  <div class="wa-app">
+    <header class="wa-header">
+      <div class="wa-header-top">
+        <div class="wa-brand">
+          <i class="fa-brands fa-whatsapp"></i> واتساب صدفة حلوة
         </div>
-
-        <div style="text-align: center; margin-top: 4px;">
-          <button type="button" class="wa-btn-3d wa-btn-google" style="width: 94%;" onclick="handleGoogleLogin()">
-            <i class="fa-brands fa-google" style="color:#ea4335;"></i> المتابعة بحساب Google
+        <div class="wa-header-actions">
+          <button type="button" id="quickProfileBtn" class="wa-icon-btn" title="البروفايل">
+            <i class="fa-solid fa-user"></i>
+          </button>
+          <button type="button" id="logoutBtn" class="wa-icon-btn" title="تسجيل خروج">
+            <i class="fa-solid fa-right-from-bracket"></i>
           </button>
         </div>
       </div>
-    </div>
 
-    <!-- ===== واجهة التطبيق الرئيسية ===== -->
-    <div id="waMainApp" class="wa-hidden">
-      <div class="wa-top-header">
-        <div class="clearfix">
-          <div class="wa-brand-title">
-            <i class="fa-brands fa-whatsapp"></i> واتساب صدفة حلوة
-          </div>
-          <div class="wa-top-actions">
-            <button type="button" class="wa-icon-btn" onclick="switchWaTab('profile')" title="البروفايل">
-              <i class="fa-solid fa-user"></i>
-            </button>
-            <button type="button" class="wa-icon-btn" onclick="handleLogout()" title="تسجيل خروج">
-              <i class="fa-solid fa-right-from-bracket"></i>
-            </button>
-          </div>
-        </div>
+      <nav class="wa-tabs">
+        <button type="button" class="wa-tab-btn active" data-tab="chats">الدردشات</button>
+        <button type="button" class="wa-tab-btn" data-tab="status">الحالة</button>
+        <button type="button" class="wa-tab-btn" data-tab="calls">المكالمات</button>
+        <button type="button" class="wa-tab-btn" data-tab="profile">البروفايل</button>
+      </nav>
+    </header>
 
-        <div class="wa-tabs-table">
-          <div class="wa-tab-cell">
-            <button type="button" id="waTabProfile" class="wa-tab-btn" onclick="switchWaTab('profile')">البروفايل</button>
-          </div>
-          <div class="wa-tab-cell">
-            <button type="button" id="waTabCalls" class="wa-tab-btn" onclick="switchWaTab('calls')">المكالمات</button>
-          </div>
-          <div class="wa-tab-cell">
-            <button type="button" id="waTabStatus" class="wa-tab-btn" onclick="switchWaTab('status')">الحالة</button>
-          </div>
-          <div class="wa-tab-cell">
-            <button type="button" id="waTabChats" class="wa-tab-btn active" onclick="switchWaTab('chats')">الدردشات</button>
-          </div>
-        </div>
-      </div>
-
+    <main class="wa-main">
       <!-- 1. قسم الدردشات -->
-      <div id="waSecChats">
-        <div id="waChatsListView" class="wa-glass-card">
-          <div style="font-size:13px; font-weight:900; color:#075e54; margin:6px;">
-            <i class="fa-solid fa-comments"></i> المشتركون والمحادثات
-          </div>
-          <div id="waUsersListContainer">
-            <div class="wa-status-msg">جاري تحميل قائمة المشتركين...</div>
+      <section id="tab-chats">
+        <div id="chatsListView">
+          <div id="usersListContainer">
+            <div class="wa-info-banner">جاري تحميل المشتركين...</div>
           </div>
         </div>
 
-        <div id="waChatRoomView" class="wa-glass-card wa-hidden">
-          <div class="wa-room-header clearfix">
-            <div class="wa-top-actions">
-              <button type="button" class="wa-icon-btn" onclick="startCallWithActivePeer(false)" title="اتصال صوتي">
-                <i class="fa-solid fa-phone"></i>
-              </button>
-              <button type="button" class="wa-icon-btn" onclick="startCallWithActivePeer(true)" title="اتصال فيديو">
-                <i class="fa-solid fa-video"></i>
-              </button>
-              <button type="button" class="wa-icon-btn" onclick="backToChatsList()" title="رجوع">
-                <i class="fa-solid fa-arrow-left"></i>
-              </button>
+        <div id="chatRoomView" class="wa-room hidden">
+          <div class="wa-room-bar">
+            <button type="button" id="backToListBtn" class="wa-icon-btn" title="رجوع">
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <div class="wa-avatar-wrap" style="width: 40px; height: 40px;">
+              <img id="peerAvatar" src="" alt="صورة" class="wa-avatar">
+              <span id="peerDot" class="wa-online-dot hidden"></span>
             </div>
-            <div class="wa-avatar-wrap" style="width:40px; height:40px;">
-              <img id="waActivePeerAvatar" src="" alt="صورة" class="wa-avatar-img">
-              <span id="waActivePeerDot" class="wa-online-dot wa-hidden"></span>
+            <div class="wa-room-user">
+              <div id="peerName" class="wa-room-name">المشترك</div>
+              <div id="peerStatus" class="wa-room-sub">غير متصل</div>
             </div>
-            <div class="wa-chat-info">
-              <div id="waActivePeerName" style="font-size:14px; font-weight:900; color:#ffffff;">المشترك</div>
-              <div id="waActivePeerStatus" style="font-size:11px; color:#dcf8c6; font-weight:700;">غير متصل</div>
-            </div>
+            <button type="button" id="voiceCallBtn" class="wa-icon-btn" title="مكالمة صوتية">
+              <i class="fa-solid fa-phone"></i>
+            </button>
+            <button type="button" id="videoCallBtn" class="wa-icon-btn" title="مكالمة فيديو">
+              <i class="fa-solid fa-video"></i>
+            </button>
           </div>
 
-          <div id="waMessagesStage" class="wa-messages-stage"></div>
+          <div id="messagesStage" class="wa-messages"></div>
 
-          <div class="wa-compose-table">
-            <div class="wa-compose-btn-cell">
-              <button type="button" class="wa-btn-3d" style="width:100%; margin:0; padding:8px 0;" onclick="sendWaMessage()">
-                <i class="fa-solid fa-paper-plane"></i>
-              </button>
-            </div>
-            <div class="wa-compose-btn-cell">
-              <input type="file" id="waChatImageInput" accept="image/*" class="wa-hidden" onchange="sendWaChatImage()">
-              <button type="button" class="wa-btn-3d wa-btn-dark" style="width:100%; margin:0; padding:8px 0;" onclick="document.getElementById('waChatImageInput').click()" title="إرسال صورة">
-                <i class="fa-solid fa-image"></i>
-              </button>
-            </div>
-            <div class="wa-compose-input-cell">
-              <input type="text" id="waMsgInput" class="wa-input" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter') sendWaMessage()">
-            </div>
+          <div class="wa-composer">
+            <input type="file" id="chatImageInput" accept="image/*" class="hidden">
+            <button type="button" id="attachImgBtn" class="wa-attach-btn" title="إرسال صورة">
+              <i class="fa-solid fa-image"></i>
+            </button>
+            <input type="text" id="msgInput" class="wa-input" placeholder="اكتب رسالة...">
+            <button type="button" id="sendMsgBtn" class="wa-send-btn" title="إرسال">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
           </div>
         </div>
-      </div>
+      </section>
 
       <!-- 2. قسم الحالة -->
-      <div id="waSecStatus" class="wa-glass-card wa-hidden">
-        <div style="font-size:14px; font-weight:900; color:#075e54; margin:6px;">
-          <i class="fa-solid fa-circle-notch"></i> نشر حالة جديدة
+      <section id="tab-status" class="wa-section-pad hidden">
+        <div class="wa-status-composer">
+          <input type="text" id="statusInput" class="wa-input" placeholder="اكتب حالتك اليوم...">
+          <input type="file" id="statusImgInput" accept="image/*" class="hidden">
+          <div id="statusPickedLbl" class="wa-info-banner hidden" style="margin: 0;"></div>
+          <div class="wa-row-actions">
+            <button type="button" id="pickStatusImgBtn" class="wa-btn soft">
+              <i class="fa-solid fa-camera"></i> إرفاق صورة
+            </button>
+            <button type="button" id="postStatusBtn" class="wa-btn green">
+              <i class="fa-solid fa-plus"></i> نشر الحالة
+            </button>
+          </div>
         </div>
-        <input type="text" id="waStatusInput" class="wa-input" placeholder="اكتب حالتك اليوم..." onkeydown="if(event.key==='Enter') postWaStatus()">
-        <input type="file" id="waStatusImageInput" accept="image/*" class="wa-hidden" onchange="onStatusImagePicked()">
-        <div class="clearfix">
-          <button type="button" class="wa-btn-3d wa-btn-dark" style="float:right;" onclick="document.getElementById('waStatusImageInput').click()">
-            <i class="fa-solid fa-camera"></i> إرفاق صورة
-          </button>
-          <button type="button" id="waPostStatusBtn" class="wa-btn-3d" style="float:left;" onclick="postWaStatus()">
-            <i class="fa-solid fa-plus"></i> نشر الحالة
-          </button>
-        </div>
-        <div id="waStatusPickedLabel" class="wa-status-msg wa-hidden"></div>
-        <div id="waStatusesList"></div>
-      </div>
+        <div id="statusesList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </section>
 
-      <!-- 3. قسم المكالمات المباشرة -->
-      <div id="waSecCalls" class="wa-glass-card wa-hidden">
-        <div id="waCallStatus" class="wa-call-banner">
-          <i class="fa-solid fa-phone-volume"></i> اختر مشتركاً من الدردشات واضغط أيقونة الاتصال
-        </div>
-        <div class="wa-video-table">
-          <div class="wa-video-cell">
-            <video id="waRemoteVideo" class="wa-video-frame" autoplay playsinline></video>
+      <!-- 3. قسم المكالمات -->
+      <section id="tab-calls" class="wa-section-pad hidden">
+        <div class="wa-call-box">
+          <div id="callStatusText" style="font-size: 13.5px; font-weight: 700;">
+            اختر مشتركاً من الدردشات واضغط أيقونة الاتصال
           </div>
-          <div class="wa-video-cell">
-            <video id="waLocalVideo" class="wa-video-frame" autoplay playsinline muted></video>
+          <div class="wa-video-grid">
+            <video id="remoteVideo" class="wa-video" autoplay playsinline></video>
+            <video id="localVideo" class="wa-video" autoplay playsinline muted></video>
+          </div>
+          <div>
+            <button type="button" id="endCallBtn" class="wa-btn danger">
+              <i class="fa-solid fa-phone-slash"></i> إنهاء المكالمة
+            </button>
           </div>
         </div>
-        <div style="text-align: center; margin-top: 6px;">
-          <button type="button" class="wa-btn-3d wa-btn-danger" onclick="endWaCall()">
-            <i class="fa-solid fa-phone-slash"></i> إنهاء المكالمة
-          </button>
-        </div>
-      </div>
+      </section>
 
       <!-- 4. قسم البروفايل -->
-      <div id="waSecProfile" class="wa-glass-card wa-hidden">
-        <img id="waProfCoverImg" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&auto=format&fit=crop&q=60" alt="غلاف" class="wa-profile-cover">
-        <div class="clearfix">
-          <div class="wa-profile-avatar-box">
-            <img id="waProfAvatarImg" src="https://ui-avatars.com/api/?name=User&background=128c7e&color=fff" alt="صورة" class="wa-avatar-img">
+      <section id="tab-profile" class="wa-section-pad hidden">
+        <div class="wa-profile-cover-wrap">
+          <img id="profCoverImg" src="" alt="غلاف" class="wa-profile-cover">
+        </div>
+
+        <div class="wa-profile-head">
+          <div class="wa-profile-avatar-frame">
+            <img id="profAvatarImg" src="" alt="صورة" class="wa-avatar">
           </div>
-          <div class="wa-chat-info" style="padding-top: 8px;">
-            <div id="waProfNameDisplay" style="font-size:16px; font-weight:900; color:#075e54;">المشترك</div>
-            <div>
-              <span id="waProfCountryBadge" class="wa-profile-badge">العراق 🇮🇶</span>
-              <span class="wa-profile-badge"><i class="fa-solid fa-circle" style="color:#25d366; font-size:8px;"></i> متصل الآن</span>
+          <div class="wa-profile-meta">
+            <div id="profNameDisplay" class="wa-profile-name">المشترك</div>
+            <div class="wa-badges">
+              <span id="profCountryBadge" class="wa-badge">العراق 🇮🇶</span>
+              <span class="wa-badge"><i class="fa-solid fa-circle" style="color: #25d366; font-size: 8px;"></i> متصل الآن</span>
             </div>
           </div>
         </div>
 
-        <div id="waProfBioDisplay" class="wa-status-text" style="margin: 8px 6px;">
-          أهلاً بكم في واتساب صدفة حلوة
-        </div>
+        <div id="profBioDisplay" class="wa-status-text">أهلاً بكم في واتساب صدفة حلوة</div>
 
-        <div style="text-align: center; margin: 6px 0;">
-          <input type="file" id="waProfAvatarFile" accept="image/*" class="wa-hidden" onchange="uploadProfilePhoto('avatar')">
-          <input type="file" id="waProfCoverFile" accept="image/*" class="wa-hidden" onchange="uploadProfilePhoto('cover')">
-          <button type="button" class="wa-btn-3d wa-btn-dark" onclick="document.getElementById('waProfAvatarFile').click()">
+        <div class="wa-row-actions">
+          <input type="file" id="profAvatarFile" accept="image/*" class="hidden">
+          <input type="file" id="profCoverFile" accept="image/*" class="hidden">
+          <button type="button" id="changeAvatarBtn" class="wa-btn soft full">
             <i class="fa-solid fa-user-pen"></i> تغيير الصورة
           </button>
-          <button type="button" class="wa-btn-3d wa-btn-dark" onclick="document.getElementById('waProfCoverFile').click()">
+          <button type="button" id="changeCoverBtn" class="wa-btn soft full">
             <i class="fa-solid fa-image"></i> تغيير الغلاف
           </button>
         </div>
 
-        <input type="text" id="waProfNameInput" class="wa-input" placeholder="تعديل الاسم المستعار">
-        <input type="text" id="waProfBioInput" class="wa-input" placeholder="تعديل النبذة (الإخبار)">
-        <div id="waProfStatusMsg" class="wa-status-msg wa-hidden"></div>
-        <div style="text-align: left;">
-          <button type="button" class="wa-btn-3d" onclick="saveWaProfile()">
-            <i class="fa-solid fa-check"></i> حفظ البروفايل
-          </button>
-        </div>
-      </div>
-    </div>
-
+        <input type="text" id="profNameInput" class="wa-input" placeholder="تعديل الاسم المستعار">
+        <input type="text" id="profBioInput" class="wa-input" placeholder="تعديل النبذة (الإخبار)">
+        <div id="profMsg" class="wa-info-banner hidden" style="margin: 0;"></div>
+        <button type="button" id="saveProfBtn" class="wa-btn green full">
+          <i class="fa-solid fa-check"></i> حفظ البروفايل
+        </button>
+      </section>
+    </main>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth,
-      onAuthStateChanged,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getDatabase,
-      ref,
-      set,
-      push,
-      update,
-      get,
-      remove,
-      onValue,
-      onChildAdded,
-      onDisconnect,
-      off
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-    /* ===== إعدادات Firebase الجديدة + ImgBB ===== */
-    const IMGBB_API_KEY = "7bda3bf52a9ffd11f33da5310528457c";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCcPa2lGLpReDRd5o6ACMBiQvuj9S8OkbA",
-      authDomain: "update-cd9a1.firebaseapp.com",
-      databaseURL: "https://update-cd9a1-default-rtdb.firebaseio.com",
-      projectId: "update-cd9a1",
-      storageBucket: "update-cd9a1.appspot.com",
-      messagingSenderId: "332948900001",
-      appId: "1:332948900001:android:f44931f1e1039bcb4048e0"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getDatabase(app);
-
-    const DEFAULT_AVATAR = "https://ui-avatars.com/api/?name=User&background=128c7e&color=fff";
-    const DEFAULT_COVER = "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&auto=format&fit=crop&q=60";
-
-    const COUNTRY_BY_CODE = {
-      "IQ": { name: "العراق", flag: "🇮🇶" },
-      "EG": { name: "مصر", flag: "🇪🇬" },
-      "SA": { name: "السعودية", flag: "🇸🇦" },
-      "JO": { name: "الأردن", flag: "🇯🇴" },
-      "AE": { name: "الإمارات", flag: "🇦🇪" },
-      "KW": { name: "الكويت", flag: "🇰🇼" },
-      "LB": { name: "لبنان", flag: "🇱🇧" },
-      "PS": { name: "فلسطين", flag: "🇵🇸" },
-      "QA": { name: "قطر", flag: "🇶🇦" },
-      "BH": { name: "البحرين", flag: "🇧🇭" },
-      "OM": { name: "عمان", flag: "🇴🇲" },
-      "YE": { name: "اليمن", flag: "🇾🇪" },
-      "SY": { name: "سوريا", flag: "🇸🇾" },
-      "MA": { name: "المغرب", flag: "🇲🇦" },
-      "DZ": { name: "الجزائر", flag: "🇩🇿" },
-      "TN": { name: "تونس", flag: "🇹🇳" },
-      "LY": { name: "ليبيا", flag: "🇱🇾" },
-      "SD": { name: "السودان", flag: "🇸🇩" }
-    };
-
-    let currentUser = null;
-    let myProfile = null;
-    let allUsersMap = {};
-    let onlineMap = {};
-    let activePeerUid = null;
-    let activeChatRef = null;
-
-    /* WebRTC State */
-    let localStream = null;
-    let peerConn = null;
-    let activeCallPath = null;
-    let pendingIncomingCall = null;
-
-    /* ===== دوال مساعدة ===== */
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function formatClock(ts) {
-      if (!ts) return "";
-      const d = new Date(ts);
-      return d.getHours().toString().padStart(2, "0") + ":" + d.getMinutes().toString().padStart(2, "0");
-    }
-
-    function getCountryFlag(countryName) {
-      const clean = String(countryName || "").trim();
-      for (const code in COUNTRY_BY_CODE) {
-        if (clean.indexOf(COUNTRY_BY_CODE[code].name) !== -1) {
-          return COUNTRY_BY_CODE[code].flag;
-        }
-      }
-      return "🌍";
-    }
-
-    async function detectAutoCountry() {
-      try {
-        const cached = JSON.parse(localStorage.getItem("wa_auto_country") || "null");
-        if (cached && cached.name && Date.now() - cached.ts < 86400000) return cached.name;
-      } catch (e) {}
-      try {
-        const res = await fetch("https://ipwho.is/");
-        const data = await res.json();
-        if (data && data.success && data.country_code) {
-          const cc = String(data.country_code).toUpperCase();
-          const name = COUNTRY_BY_CODE[cc] ? COUNTRY_BY_CODE[cc].name : (data.country || "العراق");
-          localStorage.setItem("wa_auto_country", JSON.stringify({ name, ts: Date.now() }));
-          return name;
-        }
-      } catch (e) {}
-      return "العراق";
-    }
-
-    async function uploadToImgBB(file) {
-      const formData = new FormData();
-      formData.append("image", file);
-      const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
-        method: "POST",
-        body: formData
-      });
-      const json = await res.json();
-      if (!json.success || !json.data || !json.data.url) {
-        throw new Error("فشل رفع الصورة على ImgBB");
-      }
-      return json.data.display_url || json.data.url;
-    }
-
-    function getChatId(uid1, uid2) {
-      return uid1 < uid2 ? `${uid1}_${uid2}` : `${uid2}_${uid1}`;
-    }
-
-    /* ===== المصادقة ===== */
-    function showAuthStatus(msg) {
-      const el = document.getElementById("authStatusMsg");
-      el.innerText = msg;
-      el.classList.remove("wa-hidden");
-    }
-
-    window.handleEmailLogin = async () => {
-      const email = document.getElementById("authEmailInput").value.trim();
-      const pass = document.getElementById("authPassInput").value;
-      if (!email || !pass) return showAuthStatus("يرجى إدخال البريد الإلكتروني وكلمة المرور");
-      try {
-        showAuthStatus("جاري تسجيل الدخول...");
-        await signInWithEmailAndPassword(auth, email, pass);
-      } catch (e) {
-        showAuthStatus("خطأ بالدخول: " + e.message);
-      }
-    };
-
-    window.handleEmailRegister = async () => {
-      const name = document.getElementById("authNameInput").value.trim();
-      const email = document.getElementById("authEmailInput").value.trim();
-      const pass = document.getElementById("authPassInput").value;
-      if (!name || !email || pass.length < 6) {
-        return showAuthStatus("أدخل الاسم المستعار، البريد، وكلمة مرور من 6 أحرف على الأقل");
-      }
-      try {
-        showAuthStatus("جاري إنشاء الحساب...");
-        const cred = await createUserWithEmailAndPassword(auth, email, pass);
-        const country = await detectAutoCountry();
-        await set(ref(db, `users/${cred.user.uid}`), {
-          uid: cred.user.uid,
-          name: name,
-          email: email,
-          avatar: DEFAULT_AVATAR,
-          coverUrl: DEFAULT_COVER,
-          bio: "أهلاً بكم في واتساب صدفة حلوة",
-          city: country,
-          createdAt: Date.now()
-        });
-      } catch (e) {
-        showAuthStatus("تعذر إنشاء الحساب: " + e.message);
-      }
-    };
-
-    window.handleGoogleLogin = async () => {
-      try {
-        showAuthStatus("جاري الاتصال بحساب Google...");
-        const provider = new GoogleAuthProvider();
-        await signInWithPopup(auth, provider);
-      } catch (e) {
-        showAuthStatus("تعذر الدخول عبر Google: " + e.code);
-      }
-    };
-
-    window.handleLogout = async () => {
-      if (currentUser) {
-        await remove(ref(db, `online/${currentUser.uid}`));
-      }
-      await signOut(auth);
-      location.reload();
-    };
-
-    /* ===== مراقبة حالة الدخول ===== */
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        document.getElementById("waAuthView").classList.remove("wa-hidden");
-        document.getElementById("waMainApp").classList.add("wa-hidden");
-        return;
-      }
-
-      currentUser = user;
-      document.getElementById("waAuthView").classList.add("wa-hidden");
-      document.getElementById("waMainApp").classList.remove("wa-hidden");
-
-      const userRef = ref(db, `users/${user.uid}`);
-      const snap = await get(userRef);
-      if (!snap.exists()) {
-        const country = await detectAutoCountry();
-        await set(userRef, {
-          uid: user.uid,
-          name: user.displayName || "مشترك جديد",
-          email: user.email || "",
-          avatar: user.photoURL || DEFAULT_AVATAR,
-          coverUrl: DEFAULT_COVER,
-          bio: "أهلاً بكم في واتساب صدفة حلوة",
-          city: country,
-          createdAt: Date.now()
-        });
-      }
-
-      /* حالة الاتصال المباشر */
-      const myOnlineRef = ref(db, `online/${user.uid}`);
-      await set(myOnlineRef, true);
-      onDisconnect(myOnlineRef).remove();
-
-      listenToMyProfile();
-      listenToUsersAndOnline();
-      listenToStatuses();
-      listenToIncomingCalls();
-    });
-
-    /* ===== التنقل بين التبويبات ===== */
-    window.switchWaTab = (tabName) => {
-      ["chats", "status", "calls", "profile"].forEach((t) => {
-        const cap = t.charAt(0).toUpperCase() + t.slice(1);
-        document.getElementById("waSec" + cap).classList.toggle("wa-hidden", t !== tabName);
-        document.getElementById("waTab" + cap).classList.toggle("active", t === tabName);
-      });
-    };
-
-    /* ===== البروفايل ===== */
-    function listenToMyProfile() {
-      onValue(ref(db, `users/${currentUser.uid}`), async (snap) => {
-        if (!snap.exists()) return;
-        myProfile = snap.val();
-        let city = myProfile.city || "";
-        if (!city) {
-          city = await detectAutoCountry();
-          await update(ref(db, `users/${currentUser.uid}`), { city });
-        }
-        document.getElementById("waProfNameDisplay").innerText = myProfile.name || "مشترك";
-        document.getElementById("waProfBioDisplay").innerText = myProfile.bio || "أهلاً بكم في واتساب صدفة حلوة";
-        document.getElementById("waProfCountryBadge").innerText = `${city} ${getCountryFlag(city)}`;
-        document.getElementById("waProfAvatarImg").src = myProfile.avatar || DEFAULT_AVATAR;
-        document.getElementById("waProfCoverImg").src = myProfile.coverUrl || DEFAULT_COVER;
-      });
-    }
-
-    window.uploadProfilePhoto = async (type) => {
-      const inputId = type === "avatar" ? "waProfAvatarFile" : "waProfCoverFile";
-      const file = document.getElementById(inputId).files[0];
-      if (!file) return;
-      const msgEl = document.getElementById("waProfStatusMsg");
-      msgEl.innerText = "جاري رفع الصورة إلى ImgBB...";
-      msgEl.classList.remove("wa-hidden");
-      try {
-        const url = await uploadToImgBB(file);
-        const field = type === "avatar" ? { avatar: url } : { coverUrl: url };
-        await update(ref(db, `users/${currentUser.uid}`), field);
-        msgEl.innerText = "تم تحديث الصورة وحفظها بنجاح!";
-      } catch (e) {
-        msgEl.innerText = "فشل الرفع: " + e.message;
-      }
-    };
-
-    window.saveWaProfile = async () => {
-      const name = document.getElementById("waProfNameInput").value.trim();
-      const bio = document.getElementById("waProfBioInput").value.trim();
-      const msgEl = document.getElementById("waProfStatusMsg");
-      const updates = {};
-      if (name) updates.name = name;
-      if (bio) updates.bio = bio;
-      if (!Object.keys(updates).length) return;
-      await update(ref(db, `users/${currentUser.uid}`), updates);
-      document.getElementById("waProfNameInput").value = "";
-      document.getElementById("waProfBioInput").value = "";
-      msgEl.innerText = "تم حفظ التعديلات بنجاح!";
-      msgEl.classList.remove("wa-hidden");
-    };
-
-    /* ===== قائمة المشتركين والدردشة المباشرة ===== */
-    function listenToUsersAndOnline() {
-      onValue(ref(db, "users"), (snap) => {
-        allUsersMap = snap.val() || {};
-        renderUsersList();
-      });
-      onValue(ref(db, "online"), (snap) => {
-        onlineMap = snap.val() || {};
-        renderUsersList();
-        if (activePeerUid) updateActivePeerHeaderStatus();
-      });
-    }
-
-    function renderUsersList() {
-      const container = document.getElementById("waUsersListContainer");
-      const uids = Object.keys(allUsersMap).filter((u) => u !== currentUser.uid);
-      if (!uids.length) {
-        container.innerHTML = `<div class="wa-status-msg">لا يوجد مشتركون آخرون بعد. شارك الرابط مع أصدقائك لتبدأ الدردشة!</div>`;
-        return;
-      }
-      container.innerHTML = uids.map((uid) => {
-        const u = allUsersMap[uid];
-        const isOnline = !!onlineMap[uid];
-        return `
-          <div class="wa-chat-row clearfix" onclick="openChatRoom('${uid}')">
-            <div class="wa-chat-meta-left">
-              <span class="wa-chat-time" style="color:${isOnline ? '#25d366' : '#667781'};">
-                ${isOnline ? 'متصل الآن' : 'غير متصل'}
-              </span>
-            </div>
-            <div class="wa-avatar-wrap">
-              <img src="${escapeHtml(u.avatar || DEFAULT_AVATAR)}" onerror="this.src='${DEFAULT_AVATAR}'" class="wa-avatar-img">
-              ${isOnline ? '<span class="wa-online-dot"></span>' : ''}
-            </div>
-            <div class="wa-chat-info">
-              <div class="wa-chat-name">${escapeHtml(u.name || 'مشترك')}</div>
-              <div class="wa-chat-preview">${escapeHtml(u.bio || 'اضغط لبدء المحادثة المباشرة')}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function updateActivePeerHeaderStatus() {
-      const isOnline = !!onlineMap[activePeerUid];
-      document.getElementById("waActivePeerStatus").innerText = isOnline ? "متصل الآن" : "غير متصل";
-      document.getElementById("waActivePeerDot").classList.toggle("wa-hidden", !isOnline);
-    }
-
-    window.openChatRoom = (peerUid) => {
-      activePeerUid = peerUid;
-      const peer = allUsersMap[peerUid] || {};
-      document.getElementById("waActivePeerName").innerText = peer.name || "مشترك";
-      document.getElementById("waActivePeerAvatar").src = peer.avatar || DEFAULT_AVATAR;
-      updateActivePeerHeaderStatus();
-
-      document.getElementById("waChatsListView").classList.add("wa-hidden");
-      document.getElementById("waChatRoomView").classList.remove("wa-hidden");
-
-      if (activeChatRef) off(activeChatRef);
-      const chatId = getChatId(currentUser.uid, peerUid);
-      activeChatRef = ref(db, `chats/${chatId}/messages`);
-
-      onValue(activeChatRef, (snap) => {
-        const stage = document.getElementById("waMessagesStage");
-        const list = [];
-        if (snap.exists()) {
-          snap.forEach((child) => {
-            const val = child.val();
-            list.push({ id: child.key, ...val });
-            if (val.senderUid !== currentUser.uid && !val.read) {
-              update(ref(db, `chats/${chatId}/messages/${child.key}`), { read: true });
-            }
-          });
-        }
-        if (!list.length) {
-          stage.innerHTML = `<div class="wa-status-msg">ابدأ المحادثة الآن بإرسال أول رسالة 👋</div>`;
-          return;
-        }
-        stage.innerHTML = list.map((m) => {
-          const mine = m.senderUid === currentUser.uid;
-          return `
-            <div class="wa-msg-row clearfix">
-              <div class="${mine ? 'wa-msg-out' : 'wa-msg-in'}">
-                ${m.imageUrl ? `<img src="${escapeHtml(m.imageUrl)}" class="wa-msg-img" onclick="window.open('${escapeHtml(m.imageUrl)}','_blank')">` : ""}
-                ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ""}
-                <div class="wa-msg-meta">
-                  ${formatClock(m.timestamp)}
-                  ${mine ? `<span class="${m.read ? 'wa-ticks-read' : ''}">✓✓</span>` : ""}
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("");
-        stage.scrollTop = stage.scrollHeight;
-      });
-    };
-
-    window.backToChatsList = () => {
-      if (activeChatRef) off(activeChatRef);
-      activePeerUid = null;
-      document.getElementById("waChatRoomView").classList.add("wa-hidden");
-      document.getElementById("waChatsListView").classList.remove("wa-hidden");
-    };
-
-    window.sendWaMessage = async () => {
-      if (!activePeerUid) return;
-      const inp = document.getElementById("waMsgInput");
-      const text = inp.value.trim();
-      if (!text) return;
-      inp.value = "";
-      const chatId = getChatId(currentUser.uid, activePeerUid);
-      await push(ref(db, `chats/${chatId}/messages`), {
-        senderUid: currentUser.uid,
-        text: text,
-        timestamp: Date.now(),
-        read: false
-      });
-    };
-
-    window.sendWaChatImage = async () => {
-      if (!activePeerUid) return;
-      const file = document.getElementById("waChatImageInput").files[0];
-      if (!file) return;
-      try {
-        const url = await uploadToImgBB(file);
-        const chatId = getChatId(currentUser.uid, activePeerUid);
-        await push(ref(db, `chats/${chatId}/messages`), {
-          senderUid: currentUser.uid,
-          imageUrl: url,
-          timestamp: Date.now(),
-          read: false
-        });
-      } catch (e) {
-        alert("تعذر إرسال الصورة: " + e.message);
-      } finally {
-        document.getElementById("waChatImageInput").value = "";
-      }
-    };
-
-    /* ===== الحالات (Status) ===== */
-    window.onStatusImagePicked = () => {
-      const f = document.getElementById("waStatusImageInput").files[0];
-      const lbl = document.getElementById("waStatusPickedLabel");
-      if (f) {
-        lbl.innerText = "تم اختيار صورة للحالة: " + f.name;
-        lbl.classList.remove("wa-hidden");
-      } else {
-        lbl.classList.add("wa-hidden");
-      }
-    };
-
-    window.postWaStatus = async () => {
-      const inp = document.getElementById("waStatusInput");
-      const fileInput = document.getElementById("waStatusImageInput");
-      const text = inp.value.trim();
-      const file = fileInput.files[0];
-      if (!text && !file) return;
-
-      const btn = document.getElementById("waPostStatusBtn");
-      btn.disabled = true;
-      try {
-        let imageUrl = "";
-        if (file) {
-          imageUrl = await uploadToImgBB(file);
-        }
-        await push(ref(db, "statuses"), {
-          uid: currentUser.uid,
-          name: (myProfile && myProfile.name) || "مشترك",
-          avatar: (myProfile && myProfile.avatar) || DEFAULT_AVATAR,
-          text: text,
-          imageUrl: imageUrl,
-          timestamp: Date.now()
-        });
-        inp.value = "";
-        fileInput.value = "";
-        document.getElementById("waStatusPickedLabel").classList.add("wa-hidden");
-      } catch (e) {
-        alert("فشل نشر الحالة: " + e.message);
-      } finally {
-        btn.disabled = false;
-      }
-    };
-
-    function listenToStatuses() {
-      onValue(ref(db, "statuses"), (snap) => {
-        const box = document.getElementById("waStatusesList");
-        const arr = [];
-        if (snap.exists()) {
-          snap.forEach((child) => arr.push({ id: child.key, ...child.val() }));
-        }
-        arr.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-        if (!arr.length) {
-          box.innerHTML = `<div class="wa-status-msg">لا توجد حالات منشورة حالياً</div>`;
-          return;
-        }
-        box.innerHTML = arr.map((s) => `
-          <div class="wa-status-card clearfix">
-            <div class="wa-chat-meta-left">
-              <span class="wa-chat-time">${formatClock(s.timestamp)}</span>
-            </div>
-            <div class="wa-avatar-wrap wa-status-ring" style="width:42px; height:42px;">
-              <img src="${escapeHtml(s.avatar || DEFAULT_AVATAR)}" onerror="this.src='${DEFAULT_AVATAR}'" class="wa-avatar-img">
-            </div>
-            <div class="wa-chat-info">
-              <div class="wa-chat-name">${escapeHtml(s.name)}</div>
-            </div>
-            <div class="clearfix"></div>
-            ${s.text ? `<div class="wa-status-text">${escapeHtml(s.text)}</div>` : ""}
-            ${s.imageUrl ? `<img src="${escapeHtml(s.imageUrl)}" class="wa-status-img" onclick="window.open('${escapeHtml(s.imageUrl)}','_blank')">` : ""}
-          </div>
-        `).join("");
-      });
-    }
-
-    /* ===== الاتصال المباشر (WebRTC + Firebase Signaling) ===== */
-    function setupPeerConnection(callPath, isCaller) {
-      peerConn = new RTCPeerConnection({
-        iceServers: [
-          { urls: "stun:stun.l.google.com:19302" },
-          { urls: "stun:stun1.l.google.com:19302" }
-        ]
-      });
-
-      localStream.getTracks().forEach((tr) => peerConn.addTrack(tr, localStream));
-
-      peerConn.ontrack = (ev) => {
-        if (ev.streams && ev.streams[0]) {
-          document.getElementById("waRemoteVideo").srcObject = ev.streams[0];
-        }
-      };
-
-      const myCandNode = isCaller ? "callerCandidates" : "calleeCandidates";
-      const peerCandNode = isCaller ? "calleeCandidates" : "callerCandidates";
-
-      peerConn.onicecandidate = (ev) => {
-        if (ev.candidate) {
-          push(ref(db, `${callPath}/${myCandNode}`), ev.candidate.toJSON());
-        }
-      };
-
-      onChildAdded(ref(db, `${callPath}/${peerCandNode}`), (snap) => {
-        const cand = snap.val();
-        if (cand && peerConn && peerConn.remoteDescription) {
-          peerConn.addIceCandidate(new RTCIceCandidate(cand)).catch(() => {});
-        }
-      });
-    }
-
-    window.startCallWithActivePeer = async (withVideo) => {
-      if (!activePeerUid) return;
-      switchWaTab("calls");
-      const statusEl = document.getElementById("waCallStatus");
-      try {
-        await endWaCall(true);
-        localStream = await navigator.mediaDevices.getUserMedia({
-          audio: true,
-          video: withVideo ? { facingMode: "user" } : false
-        });
-        document.getElementById("waLocalVideo").srcObject = localStream;
-
-        activeCallPath = `calls/${activePeerUid}`;
-        setupPeerConnection(activeCallPath, true);
-
-        const offer = await peerConn.createOffer();
-        await peerConn.setLocalDescription(offer);
-
-        await set(ref(db, activeCallPath), {
-          callerUid: currentUser.uid,
-          callerName: (myProfile && myProfile.name) || "مشترك",
-          video: !!withVideo,
-          status: "ringing",
-          offer: { type: offer.type, sdp: offer.sdp },
-          timestamp: Date.now()
-        });
-
-        statusEl.innerText = "جاري الرنين بانتظار رد الطرف الآخر...";
-
-        onValue(ref(db, `${activeCallPath}/answer`), async (snap) => {
-          const ans = snap.val();
-          if (ans && peerConn && !peerConn.remoteDescription) {
-            await peerConn.setRemoteDescription(new RTCSessionDescription(ans));
-            statusEl.innerText = "تم الاتصال بنجاح ✓";
-          }
-        });
-      } catch (e) {
-        statusEl.innerText = "تعذر بدء الاتصال: " + e.message;
-      }
-    };
-
-    function listenToIncomingCalls() {
-      onValue(ref(db, `calls/${currentUser.uid}`), (snap) => {
-        const data = snap.val();
-        const modal = document.getElementById("waIncomingCallBox");
-        if (data && data.status === "ringing" && data.callerUid !== currentUser.uid) {
-          pendingIncomingCall = data;
-          document.getElementById("waIncomingCallerName").innerText = data.callerName || "مشترك";
-          document.getElementById("waIncomingCallType").innerText = data.video ? "مكالمة فيديو مباشرة" : "مكالمة صوتية مباشرة";
-          modal.classList.remove("wa-hidden");
-        } else {
-          modal.classList.add("wa-hidden");
-        }
-      });
-    }
-
-    window.acceptIncomingCall = async () => {
-      if (!pendingIncomingCall) return;
-      document.getElementById("waIncomingCallBox").classList.add("wa-hidden");
-      switchWaTab("calls");
-      const statusEl = document.getElementById("waCallStatus");
-      try {
-        localStream = await navigator.mediaDevices.getUserMedia({
-          audio: true,
-          video: pendingIncomingCall.video ? { facingMode: "user" } : false
-        });
-        document.getElementById("waLocalVideo").srcObject = localStream;
-
-        activeCallPath = `calls/${currentUser.uid}`;
-        setupPeerConnection(activeCallPath, false);
-
-        await peerConn.setRemoteDescription(new RTCSessionDescription(pendingIncomingCall.offer));
-        const answer = await peerConn.createAnswer();
-        await peerConn.setLocalDescription(answer);
-
-        await update(ref(db, activeCallPath), {
-          status: "connected",
-          answer: { type: answer.type, sdp: answer.sdp }
-        });
-        statusEl.innerText = "تم الاتصال بنجاح ✓";
-      } catch (e) {
-        statusEl.innerText = "فشل الرد على المكالمة: " + e.message;
-      }
-    };
-
-    window.rejectIncomingCall = async () => {
-      document.getElementById("waIncomingCallBox").classList.add("wa-hidden");
-      pendingIncomingCall = null;
-      await remove(ref(db, `calls/${currentUser.uid}`));
-    };
-
-    window.endWaCall = async (silent) => {
-      if (localStream) {
-        localStream.getTracks().forEach((t) => t.stop());
-        localStream = null;
-      }
-      if (peerConn) {
-        peerConn.close();
-        peerConn = null;
-      }
-      if (activeCallPath) {
-        await remove(ref(db, activeCallPath));
-        activeCallPath = null;
-      }
-      document.getElementById("waLocalVideo").srcObject = null;
-      document.getElementById("waRemoteVideo").srcObject = null;
-      if (!silent) {
-        document.getElementById("waCallStatus").innerText = "تم إنهاء المكالمة";
-      }
-    };
-  </script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
