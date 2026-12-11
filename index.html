@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>واتساب صدفة حلوة</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
+
+  <!-- عنصر صوت مخصص لضمان خروج الصوت في المكالمات على الموبايل -->
+  <audio id="remoteAudio" autoplay playsinline></audio>
 
   <!-- نافذة مكالمة واردة -->
   <div id="incomingCallBox" class="wa-incoming-modal hidden">
@@ -28,7 +31,7 @@
           <i class="fa-brands fa-whatsapp"></i> واتساب صدفة حلوة
         </div>
         <div class="wa-header-actions">
-          <button type="button" id="quickProfileBtn" class="wa-icon-btn" title="البروفايل">
+          <button type="button" id="quickProfileBtn" class="wa-icon-btn" title="ملفي الشخصي">
             <i class="fa-solid fa-user"></i>
           </button>
           <button type="button" id="logoutBtn" class="wa-icon-btn" title="تسجيل خروج">
@@ -59,11 +62,11 @@
             <button type="button" id="backToListBtn" class="wa-icon-btn" title="رجوع">
               <i class="fa-solid fa-arrow-right"></i>
             </button>
-            <div class="wa-avatar-wrap" style="width: 40px; height: 40px;">
+            <div id="peerProfileTrigger" class="wa-avatar-wrap" style="width: 40px; height: 40px;">
               <img id="peerAvatar" src="" alt="صورة" class="wa-avatar">
               <span id="peerDot" class="wa-online-dot hidden"></span>
             </div>
-            <div class="wa-room-user">
+            <div id="peerInfoTrigger" class="wa-room-user">
               <div id="peerName" class="wa-room-name">المشترك</div>
               <div id="peerStatus" class="wa-room-sub">غير متصل</div>
             </div>
@@ -126,48 +129,73 @@
         </div>
       </section>
 
-      <!-- 4. قسم البروفايل -->
-      <section id="tab-profile" class="wa-section-pad hidden">
-        <div class="wa-profile-cover-wrap">
-          <img id="profCoverImg" src="" alt="غلاف" class="wa-profile-cover">
-        </div>
-
-        <div class="wa-profile-head">
-          <div class="wa-profile-avatar-frame">
-            <img id="profAvatarImg" src="" alt="صورة" class="wa-avatar">
+      <!-- 4. قسم البروفايل (ستايل واتساب الأصلي — يعمل لملفك ولملف أي مشترك) -->
+      <section id="tab-profile" class="wa-prof-page hidden">
+        <div class="wa-prof-hero">
+          <div class="wa-prof-avatar-lg-wrap">
+            <img id="profAvatarImg" src="" alt="الصورة الشخصية" class="wa-prof-avatar-lg">
+            <input type="file" id="profAvatarFile" accept="image/*" class="hidden">
+            <button type="button" id="changeAvatarBtn" class="wa-prof-cam-btn" title="تغيير الصورة الشخصية">
+              <i class="fa-solid fa-camera"></i>
+            </button>
           </div>
-          <div class="wa-profile-meta">
-            <div id="profNameDisplay" class="wa-profile-name">المشترك</div>
-            <div class="wa-badges">
-              <span id="profCountryBadge" class="wa-badge">العراق 🇮🇶</span>
-              <span class="wa-badge"><i class="fa-solid fa-circle" style="color: #25d366; font-size: 8px;"></i> متصل الآن</span>
-            </div>
+
+          <div id="profNameDisplay" class="wa-prof-name-lg">المشترك</div>
+
+          <div class="wa-prof-sub-row">
+            <span id="profCountryBadge" class="wa-badge">العراق 🇮🇶</span>
+            <span id="profOnlineBadge" class="wa-badge">
+              <i class="fa-solid fa-circle" style="color: #25d366; font-size: 8px;"></i> متصل الآن
+            </span>
           </div>
+
+          <!-- أزرار تظهر عند زيارة بروفايل مستخدم آخر -->
+          <div id="otherUserActions" class="wa-prof-actions-grid hidden">
+            <button type="button" id="profChatBtn" class="wa-prof-action-tile">
+              <i class="fa-solid fa-comment-dots"></i>
+              <span>مراسلة</span>
+            </button>
+            <button type="button" id="profVoiceBtn" class="wa-prof-action-tile">
+              <i class="fa-solid fa-phone"></i>
+              <span>صوتي</span>
+            </button>
+            <button type="button" id="profVideoBtn" class="wa-prof-action-tile">
+              <i class="fa-solid fa-video"></i>
+              <span>فيديو</span>
+            </button>
+          </div>
+
+          <button type="button" id="backToMyProfBtn" class="wa-btn soft hidden" style="margin-top: 6px; padding: 6px 14px; font-size: 12px;">
+            <i class="fa-solid fa-user"></i> العودة إلى ملفي الشخصي
+          </button>
         </div>
 
-        <div id="profBioDisplay" class="wa-status-text">أهلاً بكم في واتساب صدفة حلوة</div>
+        <!-- الإخبار (النبذة) -->
+        <div class="wa-prof-card">
+          <div class="wa-prof-label">الإخبار</div>
+          <div id="profBioDisplay" class="wa-prof-value">أهلاً بكم في واتساب صدفة حلوة</div>
+        </div>
 
-        <div class="wa-row-actions">
-          <input type="file" id="profAvatarFile" accept="image/*" class="hidden">
-          <input type="file" id="profCoverFile" accept="image/*" class="hidden">
-          <button type="button" id="changeAvatarBtn" class="wa-btn soft full">
-            <i class="fa-solid fa-user-pen"></i> تغيير الصورة
-          </button>
-          <button type="button" id="changeCoverBtn" class="wa-btn soft full">
-            <i class="fa-solid fa-image"></i> تغيير الغلاف
+        <!-- نموذج التعديل (يظهر لصاحب الحساب فقط) -->
+        <div id="myProfileEditCard" class="wa-prof-card" style="display: flex; flex-direction: column; gap: 10px;">
+          <div class="wa-prof-label">تعديل بيانات حسابي</div>
+          <input type="text" id="profNameInput" class="wa-input" placeholder="تعديل الاسم المستعار">
+          <input type="text" id="profBioInput" class="wa-input" placeholder="تعديل الإخبار (النبذة)">
+          <div id="profMsg" class="wa-info-banner hidden" style="margin: 0;"></div>
+          <button type="button" id="saveProfBtn" class="wa-btn green full">
+            <i class="fa-solid fa-check"></i> حفظ التعديلات
           </button>
         </div>
 
-        <input type="text" id="profNameInput" class="wa-input" placeholder="تعديل الاسم المستعار">
-        <input type="text" id="profBioInput" class="wa-input" placeholder="تعديل النبذة (الإخبار)">
-        <div id="profMsg" class="wa-info-banner hidden" style="margin: 0;"></div>
-        <button type="button" id="saveProfBtn" class="wa-btn green full">
-          <i class="fa-solid fa-check"></i> حفظ البروفايل
-        </button>
+        <!-- حالات هذا المشترك -->
+        <div class="wa-prof-card">
+          <div class="wa-prof-label" style="margin-bottom: 10px;">الحالات المنشورة</div>
+          <div id="profUserStatuses" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
       </section>
     </main>
   </div>
 
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=3"></script>
 </body>
 </html>
