@@ -1,1 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>تسجيل الدخول - واتساب صدفة حلوة</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wa-auth-page">
+    <div class="wa-auth-card">
+      <div class="wa-auth-top">
+        <i class="fa-brands fa-whatsapp" style="font-size: 46px;"></i>
+        <h2 style="margin-top: 8px; font-size: 20px;">واتساب صدفة حلوة</h2>
+        <p style="font-size: 12.5px; opacity: 0.9; margin-top: 4px;">دردشة مباشرة • مكالمات • حالات • بروفايل</p>
+      </div>
 
+      <div class="wa-auth-form">
+        <input type="text" id="authName" class="wa-input" placeholder="الاسم المستعار (عند إنشاء حساب جديد)">
+        <input type="email" id="authEmail" class="wa-input" placeholder="البريد الإلكتروني">
+        <input type="password" id="authPass" class="wa-input" placeholder="كلمة المرور (6 أحرف فأكثر)">
+
+        <div id="authMsg" class="wa-info-banner hidden" style="margin: 0;"></div>
+
+        <div class="wa-row-actions">
+          <button type="button" id="loginBtn" class="wa-btn green full">
+            <i class="fa-solid fa-right-to-bracket"></i> دخول
+          </button>
+          <button type="button" id="registerBtn" class="wa-btn dark full">
+            <i class="fa-solid fa-user-plus"></i> حساب جديد
+          </button>
+        </div>
+
+        <button type="button" id="googleBtn" class="wa-btn wa-google-btn full">
+          <i class="fa-brands fa-google" style="color: #ea4335;"></i> المتابعة بحساب Google
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { auth, db, authApi, dbApi, detectAutoCountry, DEFAULT_AVATAR, DEFAULT_COVER } from "./config.js";
+
+    const msgEl = document.getElementById("authMsg");
+    const showMsg = (txt) => {
+      msgEl.innerText = txt;
+      msgEl.classList.remove("hidden");
+    };
+
+    authApi.onAuthStateChanged(auth, (user) => {
+      if (user) window.location.replace("index.html");
+    });
+
+    document.getElementById("loginBtn").onclick = async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value;
+      if (!email || !pass) return showMsg("يرجى إدخال البريد الإلكتروني وكلمة المرور");
+      try {
+        showMsg("جاري تسجيل الدخول...");
+        await authApi.signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        showMsg("خطأ في الدخول: " + e.message);
+      }
+    };
+
+    document.getElementById("registerBtn").onclick = async () => {
+      const name = document.getElementById("authName").value.trim();
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value;
+      if (!name || !email || pass.length < 6) {
+        return showMsg("أدخل الاسم، البريد الإلكتروني، وكلمة مرور من 6 أحرف على الأقل");
+      }
+      try {
+        showMsg("جاري إنشاء الحساب...");
+        const cred = await authApi.createUserWithEmailAndPassword(auth, email, pass);
+        const city = await detectAutoCountry();
+        await dbApi.set(dbApi.ref(db, `users/${cred.user.uid}`), {
+          uid: cred.user.uid,
+          name,
+          email,
+          avatar: DEFAULT_AVATAR,
+          coverUrl: DEFAULT_COVER,
+          bio: "أهلاً بكم في واتساب صدفة حلوة",
+          city,
+          createdAt: Date.now()
+        });
+      } catch (e) {
+        showMsg("تعذر إنشاء الحساب: " + e.message);
+      }
+    };
+
+    document.getElementById("googleBtn").onclick = async () => {
+      try {
+        showMsg("جاري الاتصال بحساب Google...");
+        const provider = new authApi.GoogleAuthProvider();
+        await authApi.signInWithPopup(auth, provider);
+      } catch (e) {
+        showMsg("تعذر الدخول عبر Google: " + e.code);
+      }
+    };
+  </script>
+</body>
+</html>
